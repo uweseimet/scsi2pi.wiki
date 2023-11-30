@@ -1,0 +1,24 @@
+__TOC__
+
+= Compling, testing and running on non-Pi pletforms =
+
+The SCSI2Pi code also compiles on many non-Pi platforms. You can run the unit tests and use some of the binaries for testing purposes. You can use s2pctl on your local PC and rconnect to your Pi with the -h option, for instance.
+SCSI2Pi compiles on a regular Linux PC, on FreeBSD 14.0 and NetBSD 10.0, provided that packages like GNU make, g++/clang++, protobuf or spdlog are installed. All required packages are available for installation with the respective package managers.
+Note that 'getopt' on BSD platforms works differently than on Linux, which causes issues when passing certain command line parameters.
+Using an alternative linker
+
+Linkers like "mold", "gold" or "lld" are faster than the regular "bfd" linker. You can select the linker with the LDFLAGS, e.g.:
+```
+>export LDFLAGS="-fuse-ld=lld"
+```
+
+Of the linkers listed above "mold" is the fastest, followed by "lld". On a Pi Zero alternative linkers save several minutes of time.
+
+
+= Link-time optimization =
+
+The SCSI2Pi binaries can be further optimized by enabling link-time optimization:
+```
+```>export EXTRA_FLAGS="-flto"
+
+With this setting the amount of memory and the time needed for compiling and linking increase. Thus on Pis with only 512 MB of main memory this optimization cannot be used. 

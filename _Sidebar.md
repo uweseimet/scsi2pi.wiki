@@ -1,4 +1,4 @@
 * [Home](/uweseimet/scsi2pi/wiki)
-* [Building from the sources](./Building)
+* [Building customized binaries](./Building)
 * Developer Notes
   * [Compilation instructions](./Compilation-Instructions)

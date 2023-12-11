@@ -1,0 +1,21 @@
+= Building from the sources =
+
+Using the binary <a href="https://www.scsi2pi.net/en/downloads.html">Debian packages</a> is the fastest way to install SCSI2Pi. In order to compile the sources enter the scsi2pi folder and run
+```
+>make
+```
+To install the binaries and manpages in the default location <em>/opt/scsi2pi</em> run
+```
+>make install
+```
+To install elsewhere run
+```
+>make install TARGET=YOUR_INSTALLATION_LOCATION
+```
+
+= Building customized binaries =
+
+If you are interested in somewhat smaller binaries which only support the device types you need, you can customize the build. Just the device types to build to make:
+```
+make BUILD_SCHD=1 BUILD_SCLP=1
+```

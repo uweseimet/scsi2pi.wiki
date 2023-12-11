@@ -19,3 +19,4 @@ If you are interested in somewhat smaller binaries, which only support the devic
 ```
 make BUILD_SCHD=1 BUILD_SCLP=1
 ```
+Note that the unit tests require all devices types to be available.

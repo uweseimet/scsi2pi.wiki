@@ -15,7 +15,7 @@ To install elsewhere run
 
 = Building customized binaries =
 
-If you are interested in somewhat smaller binaries, which only support the device types you need, you can customize the build. Just the device types to build to make:
+If you are interested in somewhat smaller binaries, which only support the device types you need, you can customize the build. Just pass the device types to be built to make:
 ```
 make BUILD_SCHD=1 BUILD_SCLP=1
 ```

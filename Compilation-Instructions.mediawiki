@@ -2,7 +2,7 @@ __TOC__
 
 = Compiling, testing and running on non-Pi platforms =
 
-The SCSI2Pi code also compiles on several non-Pi platforms. You can run the unit tests and use some of the binaries for testing purposes. Run s2pctl on your local PC and connect to your Pi with the -h option, for instance.
+The SCSI2Pi code also compiles on several non-Pi platforms. You can run the unit tests and use some of the binaries for testing purposes. Run s2pctl on your local PC and connect to your Pi with the -h option, for instance.<br />
 SCSI2Pi compiles with g++ and clang++ on a Linux PC, and with clang++ on FreeBSD 14.0 and NetBSD 10.0, provided that packages like GNU make, g++/clang++, protobuf or spdlog are installed. On macos 13 everything compiles but not everything links against protobuf@3, though, which appears to be a macos/homebrew library issue.<br />
 All required packages are available for installation with the respective package managers or homebrew. 
 

@@ -3,3 +3,4 @@
 * [Building customized binaries](./Building)
 * Developer Notes
   * [Compilation instructions](./Compilation-Instructions)
+  * [Versioning](./Versioning)

@@ -21,7 +21,11 @@ As already mentioned, SCSI2Pi is not meant to completely replace PiSCSI. Instead
 If need should be, you can switch back any time by de-installing SCSi2Pi. This will automatically restore the PiSCSI binaries and manpages.<br />
 Naturally, in case you have to switch back to PiSCSI I would appreciate your feedback on any issues caused by SCSI2Pi which you do not observe with PiSCSI 23.11.01, which is essentially the last PiSCSI release I have contributed to. Just create a SCSI2Pi GitHub ticket with details on what is working with PiSCSI but not with SCSI2Pi. But please note: The SCSI2Pi project only accepts tickets that target SCSI2Pi, but none related to PiSCSI.<br />
 Even though I cannot give any guarantees I will try to stay compatible with PiSCSI on the one hand while on the other hand offering new backend features. This also applies to the <a href="https://www.scsi2pi.net/en/app.html">SCSI Control Android app</a>, which was formerly called PiSCSI Control.<br />
-Being compatible and not a full replacement also means being compatible with most of the documentation on the <a href="https://github.com/PiSCSI/piscsi/wiki">PiSCSI Wiki</a>. More general information on SCSI2Pi is available on the <a href="https://www.scsi2pi.net">SCSI2Pi website.</a> The GitHub site focuses on development work.
+Being compatible and not a full replacement also means being compatible with most of the documentation on the <a href="https://github.com/PiSCSI/piscsi/wiki">PiSCSI Wiki</a>.
+
+= SCSI2Pi website =
+
+The <a href="https://www.scsi2pi.net">SCSI2Pi website</a> addresses both users and developers, whereas the information on GitHub is rather developer-centric. The website also provides <a href="https://www.scsi2pi.net/en/downloads.html">daily builds and release builds</a> as Debian packages. These packages contain the SCSI2Pi binaries, i.e. no time-consuming compilation is required. Installing SCSI2Pi on your Pi is just a matter of seconds.
 
 = Contributing to SCSI2Pi =
 

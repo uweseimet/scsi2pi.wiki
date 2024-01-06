@@ -4,10 +4,14 @@ __TOC__
 
 In order to build SCSI2Pi from the sources run <em>make</em> in the top-level folder or in the <em>cpp</em> folder. <em>make help</em> displays information on the available build targets.
 
+= Compiling, testing and running on a Raspberry Pi =
+
+On the Raspberry Pi SCSI2Pi compiles with g++ and clang++. Supported operating systems are Raspberry Pi OS and Ubuntu, both 32 and 64 bit.
+
 = Compiling, testing and running on non-Pi platforms =
 
 The SCSI2Pi code also compiles on several non-Pi platforms. You can run the unit tests and use some of the binaries for testing purposes. Run s2pctl on your local PC and connect to your Pi with the -h option, for instance.<br />
-SCSI2Pi compiles with g++ and clang++ on a Linux PC, and with clang++ on FreeBSD 14.0 and NetBSD 10.0, provided that packages like GNU make, g++/clang++, protobuf or spdlog are installed. Note that the latest compiler versions have to be installed. On macos 13 everything compiles but not everything links against protobuf@3, though, which appears to be a macos/homebrew library issue.<br />
+SCSI2Pi compiles with g++ and clang++ on a Linux PC (amd64 or aarch64), and with clang++ on FreeBSD 14.0 and NetBSD 10.0, provided that packages like GNU make, g++/clang++, protobuf or spdlog are installed. Note that the latest compiler versions have to be installed. On macos 13 everything compiles but not everything links against protobuf@3, though, which appears to be a macos/homebrew library issue.<br />
 All required packages are available for installation with the respective package managers or homebrew. 
 
 Note that 'getopt' on BSD platforms works differently than on Linux, which causes issues when passing certain command line parameters.

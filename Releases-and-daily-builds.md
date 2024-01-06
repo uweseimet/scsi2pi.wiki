@@ -1,1 +1,0 @@
-The <a href="https://www.scsi2pi.net/en/downloads.html">SCSI2Pi Website</a> provides daily builds of the development branch and daily builds.

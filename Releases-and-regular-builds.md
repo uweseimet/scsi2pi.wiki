@@ -1,1 +1,1 @@
-The <a href="https://www.scsi2pi.net/en/downloads.html">SCSI2Pi Website</a> provides regular builds of the development branch. Typically new debug and optimized builds for 32 and 64 bit Pis are created (nightly) when there was a code change in the development branch.
+The <a href="https://www.scsi2pi.net/en/downloads.html">SCSI2Pi Website</a> provides regular builds (Debian packages with binaries) of the development branch. Typically new debug and optimized builds for 32 and 64 bit Pis are created (nightly) when there was a code change in the development branch.

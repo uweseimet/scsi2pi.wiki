@@ -1,6 +1,6 @@
 = What is SCSI2Pi? =
 
-SCSI2Pi (or simply just S2P) is an alternative to the <a href="https://github.com/PiSCSI/piscsi">PiSCSI software</a>. SCSI2Pi focuses on improving the SCSI emulation, i.e. the C++ backend, and is compatible with the PiSCSI web UI and the <a href="https://www.piscsi.net/en/app.html">SCSI Control app</a>.<br />
+SCSI2Pi (or simply just S2P) is an alternative to the <a href="https://github.com/PiSCSI/piscsi">PiSCSI software</a>. SCSI2Pi focuses on improving the SCSI and SASI emulation and the throughput and is compatible with the PiSCSI web UI and the <a href="https://www.piscsi.net/en/app.html">SCSI Control app</a>.<br />
 You can switch from PiSCSI to SCSI2Pi (or back, if needed) in seconds, simply by installing/de-installing a Debian package with the binaries. No time-consuming compilation required.<br />
 SCSI2Pi emulates several SCSI or SASI devices like hard drives, CD-ROM drives, printers or network adapters at the same time. This means that you can easily add a range of devices to computers like 68k Macs, Atari ST/TT/Falcon, Amigas, old PCs, Unix workstations or samplers. SCSI2Pi offers <a href="https://www.scsi2pi.net/en/scsi2pi.html>numerous extensions</a>, new device features, performance improvements and bug fixes. These add to the extensive changes I contributed to the PiSCSI project in the past.<br />
 SCSI2Pi was chosen as the name for this project because there are not that many choices anymore when looking for a name that contains both "SCSI" and "Pi" ;-).

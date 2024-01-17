@@ -24,7 +24,7 @@ You can run <em>s2pdump</em> against <em>s2p</em> like this:<br />
 ```
 >in_process_test -c s2pdump -t "-id 0 services" -i "-I -i 0"
 ```
-With <em>-i</em> and <em>-t</em> you specifiy the initiator and target command line options. <em>-c/em> selects either <em>s2pdump<em> or <em>s2pexec</em>, with <em>s2pdump</em> being the default.<br />
+With <em>-i</em> and <em>-t</em> you specifiy the initiator and target command line options. <em>-c</em> selects either <em>s2pdump</em> or <em>s2pexec</em> as the initiator tool, with <em>s2pdump</em> being the default.<br />
 The output resulting from the previous example looks similar to this:
 ```
 SCSI Target Emulator and SCSI Initiator Tools SCSI2Pi (Device Emulation)

@@ -61,10 +61,10 @@ SCSI Level:           SPC-3
 Response Data Format: SCSI-2
 Removable:            No
 
-Device properties for s2p properties file:
+Device properties for s2p property file:
 device.0.type=SCHS
 device.0.product_name=SCSI2Pi:Host Services:0102
 device.0.mode_page.32=20:08:01:00:7c:00:11:15:2c:20
 ```
-As you can see, first <em>s2p</em> was started, followed by <em>s2pdump</em>, which was running an INQUIRY command on the host services devices and printed the mode pages (only one in the case of the host services) in a format suitable for being added to a property file.<br />
+As you can see, first <em>s2p</em> was started, followed by <em>s2pdump</em>, which was running an INQUIRY command on the host services device created by <em>s2p</em> and displayed the mode pages (only one in the case of the host services) in property file format.<br />
 This output was obtained on a regular Linux PC.

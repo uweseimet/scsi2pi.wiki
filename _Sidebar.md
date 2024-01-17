@@ -3,4 +3,5 @@
 * [Building customized binaries](./Building)
 * Developer Notes
   * [Compilation instructions](./Compilation-Instructions)
+  * [Advanced testing](./Advanced-Testing)
   * [Versioning](./Versioning)

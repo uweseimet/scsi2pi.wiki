@@ -1,0 +1,69 @@
+= Limitations of unit tests =
+
+SCSI2Pi has an extensive set of unit tests which cover a lot of the SCSI2Pi functionality. But these tests do not test whether the SCSI2Pi emulation and tools correctly handle the SCSI protocol. They also do not test the SCSI2Pi emulation and the SCSI2Pi target tools against each other. In order to run these kinds of tests you need two SCSI devices: an initiator, typically a computer, and a target like a hard drive. Initiator and target are connected by the SCSI bus hardware (the PiSCSI/RaSCSI board is a component of this hardware), and they use bus signals to exchange status information and data.
+
+= Testing SCSI2Pi against itself =
+
+A very useful hardware setup for testing SCSI2Pi are two connected PiSCSI/RaSCSI boards. On one of these you emulate a SCSI device with <em>s2p</em>, on the other you run a SCSI2Pi initiator tool like <em>s2pdump</em>. This means you are testing SCSI2Pi against itself. With this setup, whenever something does not work as expected it must be an issue with SCSI2Pi, because no other SCSI devices are involved. Having detailed log output for both the initiator and the target is a great help when analyzing any issue.<br />
+There is a drawback with this testing approach, though: You need two Pis and two PiSCSI/RaSCSI boards. Wouldn't it be great if you could run tests in a similar way, but without any special hardware and on a regular PC?
+
+= The SCSI2Pi "in-process" bus =
+
+You can actually do that! SCSI2Pi features a special bus called "in-process bus", which can partially replace real bus hardware for testing purposes. Essentially, the in-process bus remembers the current bus signals in memory, and an initiator and a target in the same process can communicate over this software bus similar to how they do it when running on separate computers or devices. No Pi hardware is required, because the in-process bus replaces it.<br />
+All SCSI2Pi tools are prepared to use an in-process bus instead of real hardware in order to send SCSI commands and the respective data.
+
+= Running in-process tests =
+
+The <em>in_process_test</em> (test/in_process_test.cpp) tool that you can build with "make in_process_test" gives an example on how to run such a test. It creates an <em>s2p</em> instance in one thread and an instance of an initiator tool like <em>s2pdump</em> or <em>s2pexec</em> in another. Both instances are connected by an in-process bus. When the threads are started both tools run against each other, as if they were running on separate Pis. This kind of test you can run on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
+Currently the <em>in_process_test</em> tool supports running either <em>s2pdump</em> or <em>s2pexec</em> against <em>s2p</em>. When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and <em>s2pdump/s2pexec</em>.
+
+= In-process test example =
+
+You can run <em>s2pdump/em> against <em>s2p</em> like this:<br />
+
+```
+>in_process_test -c s2pdump -t "-id 0 services" -i "-I -i 0"
+```
+With <em>-i</em> and <em>-t</em> you specifiy the initiator and target command line options. <em>-c/em> selects either <em>s2pdump<em> or <em>s2pexec</em>, with <em>s2pdump</em> being the default.<br />
+The output resulting from the previous example looks similar to this:
+```
+SCSI Target Emulator and SCSI Initiator Tools SCSI2Pi (Device Emulation)
+Version 1.2-devel (Jan 17 2024 12:58:02)
+Copyright (C) 2016-2020 GIMONS
+Copyright (C) 2020-2023 Contributors to the PiSCSI project
+Copyright (C) 2021-2024 Uwe Seimet
+[2024-01-17 21:44:31.328] [info] Set log level to 'info'
+[2024-01-17 21:44:31.328] [info] Default image folder set to '/home/pi/images'
+[2024-01-17 21:44:31.328] [info] Cleared reserved ID(s)
+[2024-01-17 21:44:31.329] [info] Validating: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
+[2024-01-17 21:44:31.329] [info] Executing: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
+[2024-01-17 21:44:31.329] [info] Attached SCHS 0:0
+[2024-01-17 21:44:31.329] [info] +----+-----+------+-------------------------------------
+[2024-01-17 21:44:31.329] [info] | ID | LUN | TYPE | IMAGE FILE
+[2024-01-17 21:44:31.329] [info] +----+-----+------+-------------------------------------
+[2024-01-17 21:44:31.329] [info] |  0 |   0 | SCHS | Host Services
+[2024-01-17 21:44:31.329] [info] +----+-----+------+-------------------------------------
++----+-----+------+-------------------------------------
+| ID | LUN | TYPE | IMAGE FILE
++----+-----+------+-------------------------------------
+|  0 |   0 | SCHS | Host Services
++----+-----+------+-------------------------------------
+Note: No board hardware support, only client interface calls are supported
+----------------------------------------
+Board ID is 7
+----------------------------------------
+Checking SCSI target ID:LUN 0:0
+Vendor:               'SCSI2Pi '
+Product:              'Host Services   '
+Revision:             '0102'
+Device Type:          Processor
+SCSI Level:           SPC-3
+Response Data Format: SCSI-2
+Removable:            No
+
+Device properties for s2p properties file:
+device.0.type=SCHS
+device.0.product_name=SCSI2Pi:Host Services:0102
+device.0.mode_page.32=20:08:01:00:7c:00:11:15:2c:20
+```
+As you can see, first <em>s2p</em> was started, followed by <em>s2pdump</em>, which was running an INQUIRY command on the host services devices and printed the mode pages (only one in the case of the host services) in a format suitable for being added to a property file.

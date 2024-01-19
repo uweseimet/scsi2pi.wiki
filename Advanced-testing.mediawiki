@@ -73,7 +73,7 @@ This test was run on a regular Linux PC, without the need for any Pi-specific ha
 
 As an in-process test you can also run <em>s2pctl</em> against <em>s2p</em>.
 ```
->in_process_test -c s2pctl -s "-i 5 printer" -a "-D"
+>in_process_test -c s2pctl -s "-i 5 printer" -a "--detach-all"
 SCSI Target Emulator and SCSI Tools SCSI2Pi (Device Emulation)
 Version 1.2-devel
 Copyright (C) 2016-2020 GIMONS

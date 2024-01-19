@@ -9,14 +9,13 @@ There is a drawback with this testing approach, though: You need two Pis and two
 
 = The SCSI2Pi "in-process" bus =
 
-You can actually do that! SCSI2Pi features a special bus called "in-process bus", which can partially replace real bus hardware for testing purposes. Essentially, the in-process bus remembers the current bus signals in memory, and an initiator and a target in the same process can communicate over this software bus similar to how they do it when running on separate computers or devices. No Pi hardware is required, because the in-process bus replaces it.<br />
-All SCSI2Pi tools are prepared to use an in-process bus instead of real hardware in order to send SCSI commands and the respective data.
+You can actually do that! SCSI2Pi features a special bus called "in-process bus", which can partially replace real bus hardware for testing purposes. Essentially, the in-process bus remembers the current bus signals in memory, and an initiator and a target in the same process can communicate over this software bus like they do when running on separate computers or devices. No Pi hardware is required, because the in-process bus replaces it.<br />
+The SCSI2Pi initiator tools <em>s2pdump</em> and <em>s2pexec</em> are prepared to use an in-process bus instead of real hardware in order to send SCSI commands and the respective data.
 
 = Running in-process tests =
 
-The <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool that you can build with "make in_process_test" gives an example on how to run such a test. It creates an <em>s2p</em> instance in one thread and an instance of an initiator tool like <em>s2pdump</em> or <em>s2pexec</em> in another. Both instances are connected by an in-process bus. When the threads are started both tools run against each other, as if they were running on separate Pis, connected by a SCSI bus. This kind of test you can run on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
-Currently the <em>in_process_test</em> tool supports running either <em>s2pdump</em> or <em>s2pexec</em> against <em>s2p</em>. When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and <em>s2pdump/s2pexec</em>.<br />
-With <em>in_process_test</em> you can also run <em>s2pctl</em> against <em>s2p</em>. In this case there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>.
+The <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool that you can build with <code>make in_process_test</code> gives an example on how to run such a test. It creates an <em>s2p</em> instance in a thread and an instance of a tool like <em>s2pdump</em> or <em>s2pexec</em>. Both instances are connected by an in-process bus. They run against each other as if they were running on separate Pis, connected by a physical SCSI bus. This kind of test you can run on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
+When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and <em>s2pdump/s2pexec</em>. With <em>in_process_test</em> you can also run <em>s2pctl</em> against <em>s2p</em>. In this case there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>.
 
 = In-process test initiator/target example =
 

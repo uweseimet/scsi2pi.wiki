@@ -97,4 +97,4 @@ Copyright (C) 2021-2024 Uwe Seimet
 Note: No board hardware support, only client interface calls are supported
 [2024-01-19 14:25:31.867] [info] Detached all devices
 ```
-In this example <em>s2pctl</em> detaches all devices.
+In this example <em>s2pctl</em> tells <em>s2p</em> to detach all devices, just like it can do this on the command line.

@@ -4,17 +4,17 @@ SCSI2Pi has an extensive set of unit tests which cover a lot of the SCSI2Pi func
 
 = Testing SCSI2Pi against itself =
 
-A very useful hardware setup for testing SCSI2Pi are two connected PiSCSI/RaSCSI boards. On one of these you emulate a SCSI device with <em>s2p</em>, on the other you run a SCSI2Pi initiator tool like <em>s2pdump</em>. This means you are testing SCSI2Pi against itself. With this setup, whenever something does not work as expected it must be an issue with SCSI2Pi, because no other SCSI devices are involved. Having detailed log output for both the initiator and the target is a great help when analyzing any issue.<br />
-There is a drawback with this testing approach, though: You need two Pis and two PiSCSI/RaSCSI boards. Wouldn't it be great if you could run tests in a similar way, but without any special hardware and on a regular PC?
+A very useful hardware setup for testing SCSI2Pi are two connected PiSCSI/RaSCSI boards. On one of these you emulate a SCSI device with <em>s2p</em>, on the other you run a SCSI2Pi initiator tool, i.e. <em>s2pdump</em> or <em>s2pexec</em>. This means you are testing SCSI2Pi against itself. With this setup, whenever something does not work as expected it must be an issue with SCSI2Pi, because no other SCSI devices are involved. Having detailed log output for both the initiator and the target is a great help when analyzing any issue.<br />
+There is a drawback with this approach, though: You need two Pis and two PiSCSI/RaSCSI boards. Wouldn't it be great if you could run tests in a similar way, even one a regular PC?
 
 = The SCSI2Pi "in-process" bus =
 
-You can actually do that! SCSI2Pi features a special bus called "in-process bus", which can partially replace real bus hardware for testing purposes. Essentially, the in-process bus remembers the current bus signals in memory, and an initiator and a target in the same process can communicate over this software bus like they do when running on separate computers or devices. No Pi hardware is required, because the in-process bus replaces it.<br />
+You can actually do that! SCSI2Pi features a special bus called "in-process bus", which can partially replace real bus hardware for testing purposes. Essentially, the in-process bus remembers the current bus signals in memory, and an initiator and a target in the same process communicate over this software bus like they do when running on separate computers or devices. No Pi hardware is required, because the in-process bus completely replaces it.<br />
 The SCSI2Pi initiator tools <em>s2pdump</em> and <em>s2pexec</em> are prepared to use an in-process bus instead of real hardware in order to send SCSI commands and the respective data.
 
 = Running in-process tests =
 
-The <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool that you can build with <em>make in_process_test</em> gives an example on how to run such a test. It creates an <em>s2p</em> instance in a thread and an instance of a tool like <em>s2pdump</em> or <em>s2pexec</em>. Both instances are connected by an in-process bus. They run against each other as if they were running on separate Pis, connected by a physical SCSI bus. This kind of test you can run on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
+With the <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool that you can build with <em>make in_process_test</em> you can run such a test. It creates an <em>s2p</em> instance in a thread and an instance of <em>s2pdump</em> or <em>s2pexec</em> in the same process. Both instances are connected by an in-process bus. They run against each other as if they were running on separate Pis, connected by a physical SCSI bus. This setup works on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
 When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and <em>s2pdump/s2pexec</em>. With <em>in_process_test</em> you can also run <em>s2pctl</em> against <em>s2p</em>. In this case there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>.
 
 = In-process test initiator/target example =
@@ -24,7 +24,7 @@ You can run <em>s2pdump</em> against <em>s2p</em> like this:<br />
 ```
 >in_process_test -c s2pdump -s "-i 0 services" -a "-I -i 0"
 ```
-With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup options, which are identical with the options you would use on the command line. <em>-c</em> supports either <em>s2pdump</em> or <em>s2pexec</em> as the initiator client, with <em>s2pdump</em> being the default.<br />
+With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup options, which are identical with the options you would use on the command line. <em>-c</em> supports either <em>s2pdump</em> or <em>s2pexec</em> as the initiator client.<br />
 The output resulting from the previous example looks similar to this:
 ```
 SCSI Target Emulator and SCSI Initiator Tools SCSI2Pi (Device Emulation)
@@ -94,4 +94,4 @@ Copyright (C) 2021-2024 Uwe Seimet
 Note: No board hardware support, only client interface calls are supported
 [2024-01-19 14:25:31.867] [info] Detached all devices
 ```
-In this example <em>s2pctl</em> tells <em>s2p</em> to detach all devices, just like it can do this on the command line.
+In this example <em>s2pctl</em> tells <em>s2p</em> to detach all devices, just like it can do this on the command line. When launched without a client argument list, the interactive <em>s2pctl</em> mode is entered and a sequence of commands can be executed.

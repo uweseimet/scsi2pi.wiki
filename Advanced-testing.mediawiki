@@ -34,7 +34,6 @@ Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
 [2024-01-17 21:44:31.328] [info] Set log level to 'info'
-[2024-01-17 21:44:31.328] [info] Default image folder set to '/home/pi/images'
 [2024-01-17 21:44:31.329] [info] Validating: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
 [2024-01-17 21:44:31.329] [info] Executing: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
 [2024-01-17 21:44:31.329] [info] Attached SCHS 0:0
@@ -80,7 +79,6 @@ Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
 [2024-01-19 14:25:30.866] [info] Set log level to 'info'
-[2024-01-19 14:25:30.866] [info] Default image folder set to '/home/pi/images'
 [2024-01-19 14:25:30.866] [info] Validating: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
 [2024-01-19 14:25:30.866] [info] Executing: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
 [2024-01-19 14:25:30.866] [info] Attached SCLP 5:0

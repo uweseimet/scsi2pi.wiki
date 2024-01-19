@@ -14,7 +14,7 @@ The SCSI2Pi initiator tools <em>s2pdump</em> and <em>s2pexec</em> are prepared t
 
 = Running in-process tests =
 
-The <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool that you can build with <code>make in_process_test</code> gives an example on how to run such a test. It creates an <em>s2p</em> instance in a thread and an instance of a tool like <em>s2pdump</em> or <em>s2pexec</em>. Both instances are connected by an in-process bus. They run against each other as if they were running on separate Pis, connected by a physical SCSI bus. This kind of test you can run on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
+The <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool that you can build with <em>make in_process_test</em> gives an example on how to run such a test. It creates an <em>s2p</em> instance in a thread and an instance of a tool like <em>s2pdump</em> or <em>s2pexec</em>. Both instances are connected by an in-process bus. They run against each other as if they were running on separate Pis, connected by a physical SCSI bus. This kind of test you can run on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
 When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and <em>s2pdump/s2pexec</em>. With <em>in_process_test</em> you can also run <em>s2pctl</em> against <em>s2p</em>. In this case there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>.
 
 = In-process test initiator/target example =

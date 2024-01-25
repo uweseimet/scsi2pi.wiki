@@ -10,7 +10,7 @@ cd scsi2pi
 git checkout develop
 make 
 ```
-<em>make help</em> displays information on the available build targets.<br />
+<em>make install</em> installs the binaries and manpages in /opt/scsi2pi.  <em>make help</em> displays information on the available build targets.<br />
 SCSI2Pi tries to be as platform independent as possible. While the actual SCSI emulation requires a Pi and a PiSCSI board, of course, numerous other platforms can be used for development (e.g. with an IDE like Eclipse CDT) and for running the unit tests.
 
 = Compiling, testing and running on a Raspberry Pi =

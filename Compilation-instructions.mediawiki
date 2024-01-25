@@ -25,7 +25,12 @@ All required packages are available for installation with the respective package
 
 Note that 'getopt' on BSD platforms works differently than on Linux, which causes issues when passing certain command line parameters. There is no work-around for this issue, and SCSI2Pi is by far not the only project suffering from this.
 
-= Using an alternative linker =
+= Using an alternative compiler/linker =
+
+The clang++ compiler is faster than g++ and needs less memory. It is available for most platforms. You can select the compiler with the CXXFLAGS, e.g.:
+```
+>export CXXFLAGS="clang++"
+```
 
 Linkers like "mold", "gold" or "lld" are faster than the regular "bfd" linker. You can select the linker with the LDFLAGS, e.g.:
 ```

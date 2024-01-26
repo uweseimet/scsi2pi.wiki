@@ -10,12 +10,12 @@ There is a drawback with this approach, though: You need two Pis and two PiSCSI/
 = The SCSI2Pi "in-process" bus =
 
 You can actually do that! SCSI2Pi features a special bus called "in-process bus", which can partially replace real bus hardware for testing purposes. Essentially, the in-process bus remembers the current bus signals in memory, and an initiator and a target in the same process communicate over this software bus like they do when running on separate computers or devices. No Pi hardware is required, because the in-process bus completely replaces it.<br />
-The SCSI2Pi initiator tools <em>s2pdump</em> and <em>s2pexec</em> are prepared to use an in-process bus instead of real hardware in order to send SCSI commands and the respective data.
+The SCSI2Pi initiator tools <em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto</em> are all prepared to use an in-process bus instead of real hardware in order to send SCSI commands and the respective data.
 
 = Running in-process tests =
 
-With the <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool that you can build with <em>make in_process_test</em> you can run such a test. It creates an <em>s2p</em> instance in a thread and an instance of <em>s2pdump</em> or <em>s2pexec</em> in the same process. Both instances are connected by an in-process bus. They run against each other as if they were running on separate Pis, connected by a physical SCSI bus. This setup works on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
-When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and <em>s2pdump/s2pexec</em>. With <em>in_process_test</em> you can also run <em>s2pctl</em> against <em>s2p</em>. In this case there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>.
+With the <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool that you can build with <em>make in_process_test</em> you can run such a test. It creates an <em>s2p</em> instance in a thread and an instance of an initiator tool in the same process. Both instances are connected by an in-process bus. They run against each other as if they were running on separate machines. This setup works on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
+When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and the selected initiator tool. With <em>in_process_test</em> you can also run <em>s2pctl</em> against <em>s2p</em>. In this case there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>.
 
 = In-process test initiator/target example =
 
@@ -24,11 +24,11 @@ You can run <em>s2pdump</em> against <em>s2p</em> like this:<br />
 ```
 >in_process_test -c s2pdump -s "-i 0 services" -a "-I -i 0"
 ```
-With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup options, which are identical with the options you would use on the command line. <em>-c</em> supports either <em>s2pdump</em> or <em>s2pexec</em> as the initiator client.<br />
+With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup options, which are identical with the options you would use on the command line. <em>-c</em> supports either <em>s2pdump</em>, <em>s2pexec</em> or <em>s2pproto</em> as the initiator client.<br />
 The output resulting from the previous example looks similar to this:
 ```
 SCSI Target Emulator and SCSI Initiator Tools SCSI2Pi (Device Emulation)
-Version 1.2-devel
+Version 2.0-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
@@ -73,7 +73,7 @@ As an in-process test you can also run <em>s2pctl</em> against <em>s2p</em>.
 ```
 >in_process_test -c s2pctl -s "-i 5 printer" -a "--detach-all"
 SCSI Target Emulator and SCSI Tools SCSI2Pi (Device Emulation)
-Version 1.2-devel
+Version 2.0-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet

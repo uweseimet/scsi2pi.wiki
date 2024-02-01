@@ -28,19 +28,19 @@ With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup
 The output resulting from the previous example looks similar to this:
 ```
 SCSI Target Emulator and SCSI Initiator Tools SCSI2Pi (Device Emulation)
-Version 2.0-devel
+Version 2.1
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
-[2024-01-17 21:44:31.328] [info] Set log level to 'info'
-[2024-01-17 21:44:31.329] [info] Validating: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
-[2024-01-17 21:44:31.329] [info] Executing: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
-[2024-01-17 21:44:31.329] [info] Attached SCHS 0:0
-[2024-01-17 21:44:31.329] [info] +----+-----+------+-------------------------------------
-[2024-01-17 21:44:31.329] [info] | ID | LUN | TYPE | IMAGE FILE
-[2024-01-17 21:44:31.329] [info] +----+-----+------+-------------------------------------
-[2024-01-17 21:44:31.329] [info] |  0 |   0 | SCHS | Host Services
-[2024-01-17 21:44:31.329] [info] +----+-----+------+-------------------------------------
+[2024-01-31 21:44:31.328] [info] Set log level to 'info'
+[2024-01-31 21:44:31.329] [info] Validating: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
+[2024-01-31 21:44:31.329] [info] Executing: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
+[2024-01-31 21:44:31.329] [info] Attached SCHS 0:0
+[2024-01-31 21:44:31.329] [info] +----+-----+------+-------------------------------------
+[2024-01-31 21:44:31.329] [info] | ID | LUN | TYPE | IMAGE FILE
+[2024-01-41 21:44:31.329] [info] +----+-----+------+-------------------------------------
+[2024-01-31 21:44:31.329] [info] |  0 |   0 | SCHS | Host Services
+[2024-01-31 21:44:31.329] [info] +----+-----+------+-------------------------------------
 +----+-----+------+-------------------------------------
 | ID | LUN | TYPE | IMAGE FILE
 +----+-----+------+-------------------------------------
@@ -66,6 +66,46 @@ device.0.mode_page.32=20:08:01:00:7c:00:11:15:2c:20
 ```
 As you can see, first <em>s2p</em> was started, followed by <em>s2pdump</em>. Then <em>s2pdump</em> sent a SCSI INQUIRY command to the host services device created by <em>s2p</em> and displayed the device information and the mode pages (only one in the case of the host services) in property file format.<br />
 This test was run on a regular Linux PC, without the need for any Pi-specific hardware.
+
+With SCSI2Pi 2.1 you can also run <em>s2pexec</em> against <em>s2p</em> in-process, e.g. in interacive mode.
+```
+>in_process_test -c s2pexec -s "-id 0 services"
+SCSI Target Emulator and SCSI Tools SCSI2Pi (Device Emulation)
+Version 2.1-devel
+Copyright (C) 2016-2020 GIMONS
+Copyright (C) 2020-2023 Contributors to the PiSCSI project
+Copyright (C) 2021-2024 Uwe Seimet
+[2024-02-01 10:50:46.895] [info] Set log level to 'info'
+[2024-02-01 10:50:46.895] [info] Default image folder set to '/home/us/hatari'
+[2024-02-01 10:50:46.895] [info] Reserved ID(s) set to 6
+[2024-02-01 10:50:46.896] [info] Validating: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
+[2024-02-01 10:50:46.896] [info] Executing: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
+[2024-02-01 10:50:46.896] [info] Attached SCHS 0:0
+[2024-02-01 10:50:46.896] [info] +----+-----+------+-------------------------------------
+[2024-02-01 10:50:46.896] [info] | ID | LUN | TYPE | IMAGE FILE
+[2024-02-01 10:50:46.896] [info] +----+-----+------+-------------------------------------
+[2024-02-01 10:50:46.896] [info] |  0 |   0 | SCHS | Host Services
+[2024-02-01 10:50:46.896] [info] +----+-----+------+-------------------------------------
++----+-----+------+-------------------------------------
+| ID | LUN | TYPE | IMAGE FILE
++----+-----+------+-------------------------------------
+|  0 |   0 | SCHS | Host Services
++----+-----+------+-------------------------------------
+SCSI Target Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
+Version 2.1-devel
+Copyright (C) 2021-2024 Uwe Seimet
+Entering interactive mode, Ctrl-D, "exit" or "quit" to quit
+s2pexec>
+```
+You can now enter SCSI commands, which are executed by <em>s2p</em> without any special hardware being involved.
+```
+s2pexec>-i 0 -c 12:00:00:00:30:00
+00000000  03:00:05:02:1f:00:00:00:53:43:53:49:32:50:69:20  '........SCSI2Pi '
+00000010  48:6f:73:74:20:53:65:72:76:69:63:65:73:20:20:20  'Host Services   '
+00000020  30:32:30:31                                      '0201'
+s2pexec>
+```
+Settings like the target device ID and the log level are preserved between command invocations.
 
 = In-process test network client (s2pctl) example =
 

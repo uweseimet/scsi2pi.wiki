@@ -67,7 +67,7 @@ device.0.mode_page.32=20:08:01:00:7c:00:11:15:2c:20
 As you can see, first <em>s2p</em> was started, followed by <em>s2pdump</em>. Then <em>s2pdump</em> sent a SCSI INQUIRY command to the host services device created by <em>s2p</em> and displayed the device information and the mode pages (only one in the case of the host services) in property file format.<br />
 This test was run on a regular Linux PC, without the need for any Pi-specific hardware.
 
-With SCSI2Pi 2.1 you can also run <em>s2pexec</em> against <em>s2p</em> in-process, e.g. in interacive mode.
+With SCSI2Pi 2.1 you can also run <em>s2pexec</em> against <em>s2p</em> in-process, e.g. in interactive mode.
 ```
 >in_process_test -c s2pexec -s "-id 0 services"
 SCSI Target Emulator and SCSI Tools SCSI2Pi (Device Emulation)

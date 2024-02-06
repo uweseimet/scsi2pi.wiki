@@ -4,7 +4,7 @@ __TOC__
 
 In order to build SCSI2Pi from the sources run <em>make</em> in the top-level folder or in the <em>cpp</em> folder. You may have to install some development packages with dependencies first.
 ```
-sudo apt install -y g++ make protobuf-compiler libspdlog-dev libpcap-dev libgmock-dev
+sudo apt install -y g++ make protobuf-compiler libspdlog-dev libgmock-dev
 git clone https://github.com/uweseimet/scsi2pi
 cd scsi2pi
 git checkout develop

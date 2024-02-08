@@ -16,7 +16,7 @@ make DEBUG=1
 ```
 Debug builds have assertions enabled and run slower, but they compile faster.<br />
 <em>make install</em> installs the binaries and manpages in /opt/scsi2pi.  <em>make help</em> displays information on the available build targets.<br />
-SCSI2Pi tries to be as platform independent as possible. While the actual SCSI emulation requires a Pi and a PiSCSI board, of course, numerous other platforms can be used for development (e.g. with an IDE like Eclipse CDT) and for running the unit tests.
+SCSI2Pi tries to be as platform independent as possible. While the board hareware requires a Pi, numerous other platforms can be used for development (e.g. with an IDE like Eclipse CDT), for running the unit tests and for testing the SCSI layer with the in-process bus.
 
 = Compiling, testing and running on a Raspberry Pi =
 

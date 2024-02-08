@@ -28,8 +28,6 @@ The SCSI2Pi code also compiles on several non-Pi platforms. You can run the unit
 SCSI2Pi compiles with g++ and clang++ on a Linux PC (amd64 or aarch64), and with clang++ on FreeBSD 14.0 and NetBSD 10.0, provided that packages like GNU make, g++/clang++, protobuf or spdlog are installed. In particular with FreeBSD and NetBSD the latest compiler versions have to be installed. On macos 13 everything compiles but not everything links against protobuf@3, though, which appears to be a macos/homebrew library issue.<br />
 All required packages are available for installation with the respective package managers or homebrew. 
 
-Note that 'getopt' on BSD platforms works differently than on Linux, which causes issues when passing certain command line parameters. There is no work-around for this issue, and SCSI2Pi is by far not the only project suffering from this.
-
 = Using an alternative compiler/linker =
 
 The clang++ compiler is faster than g++ and needs less memory. It is available for most platforms. You can select the compiler with the CXXFLAGS, e.g.:

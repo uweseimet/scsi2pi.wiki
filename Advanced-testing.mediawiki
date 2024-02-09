@@ -28,7 +28,7 @@ With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup
 The output resulting from the previous example looks similar to this:
 ```
 SCSI Target Emulator and SCSI Initiator Tools SCSI2Pi (Device Emulation)
-Version 2.1
+Version 2.1-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
@@ -113,7 +113,7 @@ As an in-process test you can also run <em>s2pctl</em> against <em>s2p</em>.
 ```
 >in_process_test -c s2pctl -s "-i 5 printer" -a "--detach-all"
 SCSI Target Emulator and SCSI Tools SCSI2Pi (Device Emulation)
-Version 2.0-devel
+Version 2.1-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet

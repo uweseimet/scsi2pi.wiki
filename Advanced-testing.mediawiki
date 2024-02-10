@@ -151,11 +151,11 @@ The interactive modes of <em>s2pexec</em> and <em>in_process_test</em> can be us
 -i 5 -c 12:00:00:00:40:00
 # Read capacity
 -c 25:00:00:00:00:00:00:00:00:00
-# Set CD-ROM sector size to 512 bytes
+# Set sector size to 512 bytes
 -c 15:10:00:00:0c:00 -d 00:00:00:08:00:00:00:00:00:00:02:00
 # Verify result
 -c 25:00:00:00:00:00:00:00:00:00
-# Set CD-ROM sector size back to 2048 bytes
+# Set sector size back to 2048 bytes
 -c 15:10:00:00:0c:00 -d 00:00:00:08:00:00:00:00:00:00:08:00
 # Verify result
 -c 25:00:00:00:00:00:00:00:00:00

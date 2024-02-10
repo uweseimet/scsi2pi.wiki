@@ -32,15 +32,15 @@ Version 2.1-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
-[2024-01-31 21:44:31.328] [info] Set log level to 'info'
-[2024-01-31 21:44:31.329] [info] Validating: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
-[2024-01-31 21:44:31.329] [info] Executing: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
-[2024-01-31 21:44:31.329] [info] Attached SCHS 0:0
-[2024-01-31 21:44:31.329] [info] +----+-----+------+-------------------------------------
-[2024-01-31 21:44:31.329] [info] | ID | LUN | TYPE | IMAGE FILE
-[2024-01-41 21:44:31.329] [info] +----+-----+------+-------------------------------------
-[2024-01-31 21:44:31.329] [info] |  0 |   0 | SCHS | Host Services
-[2024-01-31 21:44:31.329] [info] +----+-----+------+-------------------------------------
+[21:44:31.328] [info] Set log level to 'info'
+[21:44:31.329] [info] Validating: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
+[21:44:31.329] [info] Executing: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
+[21:44:31.329] [info] Attached SCHS 0:0
+[21:44:31.329] [info] +----+-----+------+-------------------------------------
+[21:44:31.329] [info] | ID | LUN | TYPE | IMAGE FILE
+[21:44:31.329] [info] +----+-----+------+-------------------------------------
+[21:44:31.329] [info] |  0 |   0 | SCHS | Host Services
+[21:44:31.329] [info] +----+-----+------+-------------------------------------
 +----+-----+------+-------------------------------------
 | ID | LUN | TYPE | IMAGE FILE
 +----+-----+------+-------------------------------------
@@ -75,15 +75,15 @@ Version 2.1-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
-[2024-02-10 09:18:25.412] [info] Set log level to 'info'
-[2024-02-10 09:18:25.413] [info] Validating: operation=ATTACH, device=0:0, device parameters='file=test.hds'
-[2024-02-10 09:18:25.414] [info] Executing: operation=ATTACH, device=0:0, device parameters='file=test.hds'
-[2024-02-10 09:18:25.414] [info] Attached SCHD 0:0
-[2024-02-10 09:18:25.414] [info] +----+-----+------+-------------------------------------
-[2024-02-10 09:18:25.414] [info] | ID | LUN | TYPE | IMAGE FILE
-[2024-02-10 09:18:25.414] [info] +----+-----+------+-------------------------------------
-[2024-02-10 09:18:25.414] [info] |  0 |   0 | SCHD | /home/us/images/test.hds
-[2024-02-10 09:18:25.414] [info] +----+-----+------+----------------------------
+[09:18:25.412] [info] Set log level to 'info'
+[09:18:25.413] [info] Validating: operation=ATTACH, device=0:0, device parameters='file=test.hds'
+[09:18:25.414] [info] Executing: operation=ATTACH, device=0:0, device parameters='file=test.hds'
+[09:18:25.414] [info] Attached SCHD 0:0
+[09:18:25.414] [info] +----+-----+------+-------------------------------------
+[09:18:25.414] [info] | ID | LUN | TYPE | IMAGE FILE
+[09:18:25.414] [info] +----+-----+------+-------------------------------------
+[09:18:25.414] [info] |  0 |   0 | SCHD | /home/us/images/test.hds
+[09:18:25.414] [info] +----+-----+------+----------------------------
 ---------
 +----+-----+------+-------------------------------------
 | ID | LUN | TYPE | IMAGE FILE
@@ -125,22 +125,22 @@ Version 2.1-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
-[2024-01-19 14:25:30.866] [info] Set log level to 'info'
-[2024-01-19 14:25:30.866] [info] Validating: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
-[2024-01-19 14:25:30.866] [info] Executing: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
-[2024-01-19 14:25:30.866] [info] Attached SCLP 5:0
-[2024-01-19 14:25:30.867] [info] +----+-----+------+-------------------------------------
-[2024-01-19 14:25:30.867] [info] | ID | LUN | TYPE | IMAGE FILE
-[2024-01-19 14:25:30.867] [info] +----+-----+------+-------------------------------------
-[2024-01-19 14:25:30.867] [info] |  5 |   0 | SCLP | SCSI Printer
-[2024-01-19 14:25:30.867] [info] +----+-----+------+-------------------------------------
+[14:25:30.866] [info] Set log level to 'info'
+[14:25:30.866] [info] Validating: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
+[14:25:30.866] [info] Executing: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
+[14:25:30.866] [info] Attached SCLP 5:0
+[14:25:30.867] [info] +----+-----+------+-------------------------------------
+[14:25:30.867] [info] | ID | LUN | TYPE | IMAGE FILE
+[14:25:30.867] [info] +----+-----+------+-------------------------------------
+[14:25:30.867] [info] |  5 |   0 | SCLP | SCSI Printer
+[14:25:30.867] [info] +----+-----+------+-------------------------------------
 +----+-----+------+-------------------------------------
 | ID | LUN | TYPE | IMAGE FILE
 +----+-----+------+-------------------------------------
 |  5 |   0 | SCLP | SCSI Printer
 +----+-----+------+-------------------------------------
 Note: No board hardware support, only client interface calls are supported
-[2024-01-19 14:25:31.867] [info] Detached all devices
+[14:25:31.867] [info] Detached all devices
 ```
 In this example <em>s2pctl</em> tells <em>s2p</em> to detach all devices, just like it can do this on the command line. When launched without a client argument list, the interactive <em>s2pctl</em> mode is entered and a sequence of commands can be executed.
 

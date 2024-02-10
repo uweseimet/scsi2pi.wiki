@@ -68,8 +68,7 @@ As you can see, first <em>s2p</em> was started, followed by <em>s2pdump</em>. <e
 
 With SCSI2Pi 2.1 you can also run <em>s2pexec</em> against <em>s2p</em> in-process, e.g. in interactive mode.
 ```
-
-s2pexec>in_process_test -s "-i 0 test.hds"
+>in_process_test -s "-i 0 test.hds"
 SCSI Target Emulator and SCSI Tools SCSI2Pi (Device Emulation)
 Version 2.1-devel
 Copyright (C) 2016-2020 GIMONS

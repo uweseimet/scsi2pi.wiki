@@ -94,6 +94,7 @@ SCSI Target Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
 Version 2.1-devel
 Copyright (C) 2023-2024 Uwe Seimet
 Entering interactive mode, Ctrl-D, "exit" or "quit" to quit
+s2pexec>
 ```
 You can now enter SCSI commands, which are executed by <em>s2p</em> without any special hardware being involved.
 ```

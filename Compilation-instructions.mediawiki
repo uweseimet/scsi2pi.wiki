@@ -20,7 +20,7 @@ SCSI2Pi tries to be as platform independent as possible. While the board harewar
 
 = Compiling, testing and running on a Raspberry Pi =
 
-On the Raspberry Pi SCSI2Pi compiles with g++ and clang++. Supported operating systems are Raspberry Pi OS and Ubuntu, both 32 and 64 bit.
+On the Raspberry Pi SCSI2Pi compiles with g++ and clang++. Supported operating systems are Raspberry Pi OS and Ubuntu, 32 and 64 bit.
 
 = Compiling, testing and running on non-Pi platforms =
 

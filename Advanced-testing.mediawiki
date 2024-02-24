@@ -160,7 +160,7 @@ The interactive modes of <em>s2pexec</em> and <em>in_process_test</em> can be us
 # Verify result
 -c 25:00:00:00:00:00:00:00:00:00
 >
->cat script.txt | sudo ./s2pexec
+>cat script.txt | s2pexec
 00000000  05:80:02:02:33:00:00:18:50:4c:45:58:54:4f:52:20  '....3...PLEXTOR '
 00000010  43:44:2d:52:4f:4d:20:50:58:2d:34:30:54:53:20:20  'CD-ROM PX-40TS  '
 00000020  31:2e:31:31:30:32:2f:32:31:2f:30:30:20:30:31:3a  '1.1102/21/00 01:'

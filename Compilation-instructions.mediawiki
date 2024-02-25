@@ -30,7 +30,7 @@ All required packages are available for installation with the respective package
 
 = Using an alternative compiler/linker =
 
-The clang++ compiler is faster than g++ and needs less memory. It is available for most platforms. You can select the compiler with the CXXFLAGS, e.g.:
+The clang++ compiler is faster than g++ and needs less memory. You can select the compiler with the CXXFLAGS, e.g.:
 ```
 export CXXFLAGS="clang++"
 ```

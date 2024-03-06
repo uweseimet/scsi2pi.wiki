@@ -20,7 +20,7 @@ SCSI2Pi tries to be as platform independent as possible. While the board harewar
 
 = Compiling, testing and running on a Raspberry Pi =
 
-SCSI2Pi compiles with g++ and clang++ and supports 32 and 64 bit operating systems.
+SCSI2Pi compiles with g++ and clang++ and supports 32 and 64 bit operating systems. After a successful <em>make</em> you can run the unit tests with <em>make test</em>.
 
 = Compiling, testing and running on non-Pi platforms =
 

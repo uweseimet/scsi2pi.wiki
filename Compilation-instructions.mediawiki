@@ -45,9 +45,10 @@ Of the linkers listed above "mold" is the fastest, followed by "lld". On a Pi Ze
 
 = Link-time optimization =
 
-The SCSI2Pi binaries can be further optimized by enabling link-time optimization:
+The SCSI2Pi binaries can be further optimized/shrunk by enabling link-time optimization:
 ```
 export EXTRA_FLAGS="-flto"
 ```
 
-With this setting the amount of memory and the time needed for compiling and linking increase. Thus on Pis with only 512 MB of main memory this optimization cannot be used. 
+With this setting the amount of memory and the time needed for compiling and linking increase. On Pis with only 512 MB of main memory this optimization cannot be used.
+The <a href="https://www.scsi2pi.net/en/installation.html">SCSI2Pi binary packages</a> have been built with this optimization.

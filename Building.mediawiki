@@ -23,4 +23,4 @@ Or exclude some types from being built:
 ```
 make DISABLE_SAHD=1 DISABLE_SCDP=1
 ```
-Note that the unit tests require all device types to be available, otherwise they will not link.
+Note that the unit tests require all device types to be available, otherwise they will not compile.

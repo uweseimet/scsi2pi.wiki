@@ -6,11 +6,11 @@ Using the binary <a href="https://www.scsi2pi.net/en/downloads.html">Debian pack
 ```
 To install the binaries and manpages in the default location <em>/opt/scsi2pi</em> run
 ```
->make install
+>sudo make install
 ```
 To install elsewhere run
 ```
->make install TARGET=YOUR_INSTALLATION_LOCATION
+>sudo make install TARGET=YOUR_INSTALLATION_LOCATION
 ```
 
 = Building customized binaries =

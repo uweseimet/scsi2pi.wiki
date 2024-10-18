@@ -15,7 +15,7 @@ The SCSI2Pi initiator tools <em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto<
 = Running in-process tests =
 
 With the <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool that you can build with <em>make in_process_test</em> you can run such a test. The tool creates an <em>s2p</em> instance and an instance of an initiator tool, e.g. <em>s2pexec</em> in the same process. Both instances are connected by an in-process bus. They run against each other as if they were running on two Pis, connected via SCSI. This setup works on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
-When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and the respective initiator tool. When running <em>s2pctl</em> against <em>s2p</em> in-process there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>. If you run <em>s2pexec</em> against <em>s2p</em> in-process the interface port for client connections to <em>s2p</em> is 6870.
+When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and the respective initiator tool. When running <em>s2pctl</em> against <em>s2p</em> in-process there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>. If you run <em>s2pexec</em> against <em>s2p</em> in-process the interface port for client connections to <em>s2p</em> is 6870. With the <em>--log-signals</em> option in log level <em>trace</em> you enable the very verbose signal logging.
 
 = In-process test initiator/target example =
 
@@ -27,8 +27,8 @@ You can run <em>s2pdump</em> against <em>s2p</em> like this:<br />
 With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup options, which are identical with the options you would use on the command line. <em>-c</em> supports either <em>s2pdump</em>, <em>s2pexec</em> or <em>s2pproto</em> as the initiator client.<br />
 The output resulting from the previous example looks similar to this:
 ```
-SCSI Target Emulator and SCSI Initiator Tools SCSI2Pi (Device Emulation)
-Version 2.1-devel
+SCSI Device Emulator and SCSI Initiator Tools SCSI2Pi (Device Emulation)
+Version 4.0-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
@@ -66,11 +66,11 @@ device.0.mode_page.32=20:08:01:00:7c:00:11:15:2c:20
 ```
 As you can see, first <em>s2p</em> was started, followed by <em>s2pdump</em>. <em>s2pdump</em> sent a SCSI INQUIRY command to the host services device created by <em>s2p</em> and displayed the device information and the mode pages of the host services in property file format.<br />
 
-With SCSI2Pi 2.1 you can also run <em>s2pexec</em> against <em>s2p</em> in-process, e.g. in interactive mode.
+You can also run <em>s2pexec</em> against <em>s2p</em> in-process, e.g. in interactive mode.
 ```
 >in_process_test -s "-i 0 test.hds"
-SCSI Target Emulator and SCSI Tools SCSI2Pi (Device Emulation)
-Version 2.1-devel
+SCSI Device Emulator and SCSI Tools SCSI2Pi (Device Emulation)
+Version 4.0-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
@@ -89,8 +89,8 @@ Copyright (C) 2021-2024 Uwe Seimet
 +----+-----+------+-------------------------------------
 |  0 |   0 | SCHD | /home/us/images/test.hds
 +----+-----+------+-------------------------------------
-SCSI Target Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 2.1-devel
+SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
+Version 4.0-devel
 Copyright (C) 2023-2024 Uwe Seimet
 Entering interactive mode, Ctrl-D, "exit" or "quit" to quit
 s2pexec>
@@ -119,8 +119,8 @@ This example detaches device ID 0.
 As an in-process test you can also run <em>s2pctl</em> against <em>s2p</em>.
 ```
 >in_process_test -c s2pctl -s "-i 5 printer" -a "--detach-all"
-SCSI Target Emulator and SCSI Tools SCSI2Pi (Device Emulation)
-Version 2.1-devel
+SCSI Device Emulator and SCSI Tools SCSI2Pi (Device Emulation)
+Version 4.0-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet

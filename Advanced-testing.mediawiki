@@ -27,7 +27,7 @@ You can run <em>s2pdump</em> against <em>s2p</em> like this:<br />
 With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup options, which are identical with the options you would use on the command line. <em>-c</em> supports either <em>s2pdump</em>, <em>s2pexec</em> or <em>s2pproto</em> as the initiator client.<br />
 The output resulting from the previous example looks similar to this:
 ```
-SCSI Device Emulator and SCSI Initiator Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
+SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
 Version 4.0-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project

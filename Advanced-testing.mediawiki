@@ -5,7 +5,7 @@ SCSI2Pi has an extensive set of unit tests. But these unit tests do not fully ve
 = Testing SCSI2Pi against itself =
 
 A very useful hardware setup for testing SCSI2Pi are two connected PiSCSI/RaSCSI boards. On one of these you emulate a SCSI device with <em>s2p</em>, on the other you run a SCSI2Pi initiator tool, i.e. <em>s2pdump</em> or <em>s2pexec</em>. This means you are testing SCSI2Pi against itself. With such a setup, whenever something does not work as expected it must be an issue with SCSI2Pi, because no other SCSI devices are involved.<br />
-There is a drawback with this approach, though: You need two Pis and two PiSCSI/RaSCSI boards. Wouldn't it be great if you could run these interoperability tests without any special hardware on a regular PC or Mac?
+There is a drawback with this approach, though: You need two Pis and two PiSCSI/RaSCSI boards. Wouldn't it be great if you could run these interoperability tests without any special hardware on a PC or Mac?
 
 = The SCSI2Pi "in-process" bus =
 

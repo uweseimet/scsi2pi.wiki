@@ -53,7 +53,7 @@ Board ID is 7
 Checking SCSI target ID:LUN 0:0
 Vendor:               'SCSI2Pi '
 Product:              'Host Services   '
-Revision:             '0102'
+Revision:             '0400'
 Device Type:          Processor
 SCSI Level:           SPC-3
 Response Data Format: SCSI-2

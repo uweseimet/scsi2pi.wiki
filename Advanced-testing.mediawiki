@@ -1,20 +1,20 @@
 = Limitations of unit tests =
 
-SCSI2Pi has an extensive set of unit tests. But these unit tests do not fully verify whether the SCSI2Pi emulation and tools correctly handle the SCSI protocol. They also do not test the SCSI2Pi emulation and the SCSI2Pi initiator mode against each other. In order to run these kinds of tests you need two SCSI devices: an initiator, typically a computer, and a target like a hard drive. Initiator and target are connected by the SCSI bus hardware (the PiSCSI/RaSCSI board), and they use bus signals to exchange status information and data.
+SCSI2Pi has an extensive set of unit tests. But these tests do not fully verify whether the SCSI2Pi emulation and tools correctly handle the SCSI protocol. They also do not test the SCSI2Pi emulation and the SCSI2Pi initiator mode against each other. In order to run such a test you need two SCSI devices: an initiator, typically a computer, and a target like a hard drive. Initiator and target are connected by the SCSI bus hardware (the PiSCSI board), and they use bus signals to exchange status information and data.
 
 = Testing SCSI2Pi against itself =
 
-A very useful hardware setup for testing SCSI2Pi are two connected PiSCSI/RaSCSI boards. On one of these you emulate a SCSI device with <em>s2p</em>, on the other you run a SCSI2Pi initiator tool, i.e. <em>s2pdump</em> or <em>s2pexec</em>. This means you are testing SCSI2Pi against itself. With such a setup, whenever something does not work as expected it must be an issue with SCSI2Pi, because no other SCSI devices are involved.<br />
-There is a drawback with this approach, though: You need two Pis and two PiSCSI/RaSCSI boards. Wouldn't it be great if you could run these interoperability tests without any special hardware on a PC or Mac?
+A very useful hardware setup for testing SCSI2Pi are two connected PiSCSI boards. On one of these you emulate a SCSI device with <em>s2p</em>, on the other you run a SCSI2Pi initiator tool, i.e. <em>s2pdump</em> or <em>s2pexec</em>. This means you are testing SCSI2Pi against itself. With such a setup, whenever something does not work as expected it must be an issue with SCSI2Pi, because no other SCSI devices are involved.<br />
+There is a drawback with this approach, though: You need two Pis and two PiSCSI boards. Wouldn't it be great if you could run these interoperability tests without any special hardware, even on a PC or Mac?
 
 = The SCSI2Pi "in-process" bus =
 
-You can actually do that! SCSI2Pi features a special bus called "in-process bus", which replaces real bus hardware for testing purposes. Essentially, the in-process bus remembers the current bus signals in memory. An initiator and a target in the same process communicate via this bus like they do when running on separate computers or devices. No Pi hardware is required, because the in-process bus completely replaces it.<br />
-The SCSI2Pi initiator tools <em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto</em> are all prepared to use an in-process bus instead of real hardware in order to send SCSI commands and the respective data.
+You can actually do that! SCSI2Pi features a special bus called "in-process bus", which replaces real bus hardware for testing purposes. Essentially, the in-process bus remembers all bus signals in memory. An initiator and a target in the same process communicate via this bus like they do when running on separate computers or devices. No Pi hardware is required, because the in-process bus completely replaces it.<br />
+The SCSI2Pi initiator tools <em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto</em> are all prepared to use an in-process bus instead of real hardware in order to send SCSI commands and the related data.
 
 = Running in-process tests =
 
-With the <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool that you can build with <em>make in_process_test</em> you can run such a test. The tool creates an <em>s2p</em> instance and an instance of an initiator tool, e.g. <em>s2pexec</em> in the same process. Both instances are connected by an in-process bus. They run against each other as if they were running on two Pis, connected via SCSI. This setup works on any platform you can compile SCSI2Pi on, i.e. also on a regular Linux or BSD PC.<br />
+With the <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool (called <em>in_process_tool</em> since SCSI2Pi 4.1), which you can build with <em>make in_process_test</em>, you can run such a test. The tool creates an <em>s2p</em> instance and an instance of an initiator tool, e.g. <em>s2pexec</em>, in the same process. Both instances are connected by an in-process bus. They run against each other as if they were running on two Pis, connected via SCSI. This setup works on any platform you can compile SCSI2Pi on, i.e. also on any Linux or BSD PC or even a Mac.<br />
 When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and the respective initiator tool. When running <em>s2pctl</em> against <em>s2p</em> in-process there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>. If you run <em>s2pexec</em> against <em>s2p</em> in-process the interface port for client connections to <em>s2p</em> is 6870. With the <em>--log-signals/-l</em> option in log level <em>trace</em> you enable bus signal logging. Note that logging bus signals is very verbose.
 
 = In-process test initiator/target example =
@@ -28,7 +28,7 @@ With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup
 The output resulting from the previous example looks similar to this:
 ```
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 4.0-devel
+Version 4.0
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
@@ -53,7 +53,7 @@ Board ID is 7
 Checking SCSI target ID:LUN 0:0
 Vendor:               'SCSI2Pi '
 Product:              'Host Services   '
-Revision:             '0400'
+Revision:             '0410'
 Device Type:          Processor
 SCSI Level:           SPC-3
 Response Data Format: SCSI-2
@@ -61,7 +61,7 @@ Removable:            No
 
 Device properties for s2p property file:
 device.0.type=SCHS
-device.0.product_name=SCSI2Pi:Host Services:0102
+device.0.product_name=SCSI2Pi:Host Services:0410
 device.0.mode_page.32=20:08:01:00:7c:00:11:15:2c:20
 ```
 As you can see, first <em>s2p</em> was started, followed by <em>s2pdump</em>. <em>s2pdump</em> sent a SCSI INQUIRY command to the host services device created by <em>s2p</em> and displayed the device information and the mode pages of the host services in property file format.<br />
@@ -70,7 +70,7 @@ You can also run <em>s2pexec</em> against <em>s2p</em> in-process, e.g. in inter
 ```
 >in_process_test -s "-i 0 test.hds"
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 4.0-devel
+Version 4.0
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet
@@ -90,7 +90,7 @@ Copyright (C) 2021-2024 Uwe Seimet
 |  0 |   0 | SCHD | /home/us/images/test.hds
 +----+-----+------+-------------------------------------
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 4.0-devel
+Version 4.0
 Copyright (C) 2023-2024 Uwe Seimet
 Entering interactive mode, Ctrl-D, "exit" or "quit" to quit
 s2pexec>
@@ -100,7 +100,7 @@ You can now enter SCSI commands, which are executed by <em>s2p</em> without any 
 s2pexec>-i 0 -c 12:00:00:00:30:00
 00000000  00:00:02:02:1f:00:00:00:53:43:53:49:32:50:69:20  '........SCSI2Pi '
 00000010  53:43:53:49:20:48:44:20:31:36:20:4d:69:42:20:20  'SCSI HD 16 MiB  '
-00000020  30:32:30:31                                      '0201'
+00000020  30:32:30:31                                      '0400'
 s2pexec>-c 08:00:00:03:01:00
 00000000  f8:0f:ff:0f:03:00:04:00:05:00:06:00:07:00:08:00  '................'
 00000010  09:00:0a:00:0b:00:0c:00:0d:00:0e:00:0f:00:10:00  '................'
@@ -120,7 +120,7 @@ As an in-process test you can also run <em>s2pctl</em> against <em>s2p</em>.
 ```
 >in_process_test -c s2pctl -s "-i 5 printer" -a "--detach-all"
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 4.0-devel
+Version 4.0
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2024 Uwe Seimet

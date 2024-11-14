@@ -14,7 +14,7 @@ This will run an optimized build for all binaries. You get a debug build with
 ```
 make DEBUG=1
 ```
-If you only want to build some binaries, specify the respective build targets, e.g.
+If you only want to build a subset of the binaries, specify the respective build targets, e.g.
 ```
 make s2p s2pctl
 ```

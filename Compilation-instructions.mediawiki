@@ -10,9 +10,13 @@ cd scsi2pi
 git checkout develop
 make
 ```
-This will build an optimized build. You get a debug build for all binaries with
+This will run an optimized build for all binaries. You get a debug build with
 ```
 make DEBUG=1
+```
+If you only want to build some binaries, specify the respective build targets, e.g.
+```
+make s2p s2pctl
 ```
 Debug builds have assertions enabled and run slower, but they compile faster.<br />
 <em>sudo make install</em> installs the binaries and manpages in /opt/scsi2pi.  <em>make help</em> displays information on the available build targets.<br />

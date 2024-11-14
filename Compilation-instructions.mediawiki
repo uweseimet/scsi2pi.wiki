@@ -10,7 +10,7 @@ cd scsi2pi
 git checkout develop
 make
 ```
-This will build an optimized build. You obtain a debug build with
+This will build an optimized build. You get a debug build for all binaries with
 ```
 make DEBUG=1
 ```

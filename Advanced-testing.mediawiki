@@ -143,9 +143,9 @@ Note: No board hardware support, only client interface calls are supported
 ```
 In this example <em>s2pctl</em> tells <em>s2p</em> to detach all devices, just like it can do this on the command line. When launched without a client argument list, the interactive <em>s2pctl</em> mode is entered and a sequence of commands can be executed.
 
-= Scripting tests =
+= Test scripts =
 
-The interactive modes of <em>s2pexec</em> and <em>in_process_test</em> can be used for scripting tests. The console output can be compared against reference data, for instance.
+The interactive modes of <em>s2pexec</em> and <em>in_process_test</em> can be used for writing test scripts. The console output can be compared against reference data, for instance.
 ```
 >cat script.txt
 -i 5 -c 12:00:00:00:40:00

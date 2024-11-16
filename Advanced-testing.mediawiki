@@ -143,8 +143,10 @@ The interactive modes of <em>s2pexec</em> and <em>in_process_test</em> can be us
 -c 15:10:00:00:0c:00 -d 00:00:00:08:00:00:00:00:00:00:08:00
 # Verify result
 -c 25:00:00:00:00:00:00:00:00:00
->
->cat script.txt | s2pexec
+```
+With <em>s2pexec</em> you can send the commands in this script to your device:
+```
+>s2pexec < script.txt
 00000000  05:80:02:02:33:00:00:18:50:4c:45:58:54:4f:52:20  '....3...PLEXTOR '
 00000010  43:44:2d:52:4f:4d:20:50:58:2d:34:30:54:53:20:20  'CD-ROM PX-40TS  '
 00000020  31:2e:31:31:30:32:2f:32:31:2f:30:30:20:30:31:3a  '1.1102/21/00 01:'
@@ -152,6 +154,10 @@ The interactive modes of <em>s2pexec</em> and <em>in_process_test</em> can be us
 00000000  00:00:47:c7:00:00:08:00                          '..G.....'
 00000000  00:01:1f:1f:00:00:02:00                          '........'
 00000000  00:00:47:c7:00:00:08:00                          '..G.....'
+```
+Or you run an in-process test on your PC:
+```
+>in_process_test -s "-i 0 test.hds" < script.txt
 ```
 Sometimes you may want to extract the commands needed for a test from an existing <em>s2p</em> logfile. This sed command extracts all SCSI command blocks from a logfile and prefixes them with "-c ", for use with the in-process test tool.
 ```

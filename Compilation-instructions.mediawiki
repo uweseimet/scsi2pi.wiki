@@ -35,7 +35,7 @@ SCSI2Pi compiles with g++ and/or clang++ on a Linux PC (amd64 or aarch64), on Fr
 
 The clang++ compiler is faster than g++ and needs less memory. You change the compiler like this:
 ```
-export CXX=clang++
+make CXX=clang++
 ```
 
 Linkers like "mold", "gold" or "lld" are faster than the regular "bfd" linker. You select the linker with the LDFLAGS, e.g.:

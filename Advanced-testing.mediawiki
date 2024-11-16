@@ -158,7 +158,7 @@ With <em>s2pexec</em> you can send the commands in this script to your device:
 00000000  00:01:1f:1f:00:00:02:00                          '........'
 00000000  00:00:47:c7:00:00:08:00                          '..G.....'
 ```
-Or you run an in-process test on your PC:
+Or you run an in-process test, which you can do on any platform SCSI2Pi compiles on because no Pi is required:
 ```
 >in_process_test -s "-i 0 test.hds" < script.txt
 ```

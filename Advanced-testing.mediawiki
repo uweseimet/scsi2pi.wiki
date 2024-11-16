@@ -153,3 +153,7 @@ The interactive modes of <em>s2pexec</em> and <em>in_process_test</em> can be us
 00000000  00:01:1f:1f:00:00:02:00                          '........'
 00000000  00:00:47:c7:00:00:08:00                          '..G.....'
 ```
+Sometimes you may want to extract the commands needed for a test from an existing <em>s2p</em> logfile. This sed command extract all SCSI command blocks and prefixes them with "-c " for use with the in-process test tool.
+```
+>sed -n "s/.*CDB \(.*\)$/-c \1/p" LOGFILE.txt
+```

@@ -129,7 +129,7 @@ In this example <em>s2pctl</em> tells <em>s2p</em> to detach all devices, just l
 
 = Test scripts =
 
-The interactive modes of <em>s2pexec</em> and <em>in_process_test</em> can be used for writing test scripts. The console output can be compared against reference data, for instance.
+The interactive modes of <em>s2pexec</em> and <em>in_process_test</em> can be used with test scripts. The console output can be compared against reference data, for instance.
 ```
 >cat script.txt
 # The target ID

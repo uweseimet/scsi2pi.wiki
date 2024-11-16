@@ -166,3 +166,4 @@ Sometimes you may want to extract the commands needed for a test from an existin
 ```
 >sed -n "s/.*CDB \(.*\)$/-c \1/p" LOGFILE.txt
 ```
+Note that this command does not extract any DATA OUT phase parameters from the logfile.

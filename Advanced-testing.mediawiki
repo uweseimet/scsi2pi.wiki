@@ -162,8 +162,4 @@ Or you run an in-process test, which you can do on any platform SCSI2Pi compiles
 ```
 >in_process_test -s "-i 0 test.hds" < script.txt
 ```
-Sometimes you may want to extract the commands needed for a test from an existing <em>s2p</em> logfile. This sed command extracts all SCSI command blocks from a logfile and prefixes them with "-c ", for use with the in-process test tool.
-```
->sed -n "s/.*CDB \(.*\)$/-c \1/p" LOGFILE.txt
-```
-Note that this command does not extract any DATA OUT phase parameters from the logfile.
+Since SCSI2Pi 4.1 you can tell <em>s2p</em> with the <em>--script/-s</em> option to generate a script that contains all SCSI commands and their data in a format suitable for use with <em>s2pexec</em>.

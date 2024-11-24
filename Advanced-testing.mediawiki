@@ -97,9 +97,9 @@ s2pexec>-c 08:00:00:03:01:00
 ...
 ```
 Settings like the target device ID and the log level are preserved between command invocations for convenience.<br />
-While <em>in_process_test</em> is running you can use <em>s2pctl</em> to send commands to the in-process <em>s2p</em> instance over port 6870 from a different terminal.
+While <em>in_process_test</em> is running you can use <em>s2pctl</em> to send commands to the in-process <em>s2p</em> instance from a different terminal.
 ```
->s2pctl -p 6870 -c d -i 0
+>s2pctl -c d -i 0
 ```
 This example detaches device ID 0.
 

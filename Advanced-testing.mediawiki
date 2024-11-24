@@ -15,7 +15,7 @@ The SCSI2Pi initiator tools <em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto<
 = Running in-process tests =
 
 With the <em>in_process_test</em> (<em>test/in_process_test.cpp</em>) tool (called <em>in_process_tool</em> since SCSI2Pi 4.1), which you can build with <em>make in_process_test</em>, you can run such a test. The tool creates an <em>s2p</em> instance and an instance of an initiator tool, e.g. <em>s2pexec</em>, in the same process. Both instances are connected by an in-process bus. They run against each other as if they were running on two Pis, connected via SCSI. This setup works on any platform you can compile SCSI2Pi on, i.e. also on any Linux or BSD PC or even a Mac.<br />
-When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and the respective initiator tool. When running <em>s2pctl</em> against <em>s2p</em> in-process there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>. If you run <em>s2pexec</em> against <em>s2p</em> in-process the interface port for client connections to <em>s2p</em> is 6870. With the <em>--log-signals/-l</em> option in log level <em>trace</em> you enable bus signal logging. Note that logging bus signals is very verbose.
+When launching <em>in_process_test</em> you can provide a separate set of command line options for <em>s2p</em> and the respective initiator tool. When running <em>s2pctl</em> against <em>s2p</em> in-process there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>. With the <em>--log-signals/-l</em> option in log level <em>trace</em> you enable bus signal logging. Note that logging bus signals is very verbose.
 
 = In-process test initiator/target example =
 

@@ -37,8 +37,8 @@ The clang++ compiler is faster than g++ and needs less memory. You change the co
 ```
 make CXX=clang++
 ```
-Note that on some platforms when using clang++ linking may fail if the protobuf library was built with a different toolchain than clang++. In such a case, use g++.
-
+Note that on some platforms with clang++ linking may fail because the protobuf library was built with a different toolchain than clang++. In such a case, use g++.<br />
+<br />
 Linkers like "mold", "gold" or "lld" are faster than the regular "bfd" linker. You select the linker with the LDFLAGS, e.g.:
 ```
 export LDFLAGS="-fuse-ld=lld"

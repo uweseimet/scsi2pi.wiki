@@ -160,6 +160,6 @@ With <em>s2pexec</em> you can send the commands in this script to your device:
 ```
 Or you run an in-process test, which you can do on any platform SCSI2Pi compiles on, because a Pi is not needed:
 ```
->in_process_test -s "-i 0 test.hds" < script.txt
+>s2ptool -s "-i 0 test.hds" < script.txt
 ```
 Since SCSI2Pi 4.1 you can tell <em>s2p</em> with the <em>--script/-s</em> option to generate a script that contains all SCSI commands and their data in a format suitable for use with <em>s2pexec</em> or <em>s2ptool</em>.

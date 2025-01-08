@@ -28,10 +28,10 @@ With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup
 The output resulting from the previous example looks similar to this:
 ```
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 4.1
+Version 5.0
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
-Copyright (C) 2021-2024 Uwe Seimet
+Copyright (C) 2021-2025 Uwe Seimet
 [info] Set log level to 'info'
 [info] Validating: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
 [info] Executing: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
@@ -65,10 +65,10 @@ You can also run <em>s2pexec</em> against <em>s2p</em> in-process, e.g. in inter
 ```
 >s2ptool -s "-i 0 test.hds"
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 4.1
+Version 5.0
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
-Copyright (C) 2021-2024 Uwe Seimet
+Copyright (C) 2021-2025 Uwe Seimet
 [info] Set log level to 'info'
 [info] Validating: operation=ATTACH, device=0:0, device parameters='file=test.hds'
 [info] Executing: operation=ATTACH, device=0:0, device parameters='file=test.hds'
@@ -79,8 +79,8 @@ Copyright (C) 2021-2024 Uwe Seimet
 [info] |  0 |   0 | SCHD | /home/us/images/test.hds
 [info] +----+-----+------+-------------------------------------
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 4.1
-Copyright (C) 2023-2024 Uwe Seimet
+Version 5.0
+Copyright (C) 2023-2025 Uwe Seimet
 Entering interactive mode, Ctrl-D, "exit" or "quit" to quit
 s2pexec>
 ```
@@ -109,10 +109,10 @@ As an in-process test you can also run <em>s2pctl</em> against <em>s2p</em>.
 ```
 >s2ptool -c s2pctl -s "-i 5 printer" -a "--detach-all"
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 4.1
+Version 5.0
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
-Copyright (C) 2021-2024 Uwe Seimet
+Copyright (C) 2021-2025 Uwe Seimet
 [info] Set log level to 'info'
 [info] Validating: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
 [info] Executing: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0

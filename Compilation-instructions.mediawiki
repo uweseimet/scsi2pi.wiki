@@ -2,7 +2,7 @@ __TOC__
 
 = General build instructions =
 
-In order to build SCSI2Pi from the sources run <em>make</em> in the top-level folder. You may have to install some additional packages first.
+In order to build SCSI2Pi from the sources run GNU <em>make</em> in the top-level folder. You may have to install some additional packages first.
 ```
 sudo apt install -y g++ make protobuf-compiler libspdlog-dev libgmock-dev lsscsi
 git clone https://github.com/uweseimet/scsi2pi
@@ -19,8 +19,7 @@ If you only want to build a subset of the binaries, specify the respective build
 make s2p s2pctl
 ```
 Debug builds have assertions enabled and run slower, but they compile faster.<br />
-<em>sudo make install</em> installs the binaries and manpages in /opt/scsi2pi.  <em>make help</em> displays information on the available build targets.<br />
-SCSI2Pi tries to be as platform independent as possible. While the board hareware requires a Pi, numerous other platforms can be used for development (e.g. with an IDE like Eclipse CDT), for running the unit tests and for testing the SCSI layer with the in-process bus.
+<em>sudo make install</em> installs the binaries and manpages in /opt/scsi2pi.  <em>make help</em> displays information on the available build targets.
 
 = Compiling, testing and running on a Raspberry Pi =
 
@@ -28,12 +27,12 @@ SCSI2Pi compiles with g++ and clang++ and supports 32 and 64 bit operating syste
 
 = Compiling, testing and running on non-Pi platforms =
 
-SCSI2Pi also compiles on numerous non-Pi platforms. You can run the unit tests and use some of the binaries for testing purposes. You can even use the in_process_test to execute SCSI commands within the s2p process. Or you run s2pctl on your local PC and connect to your Pi with the -h option.<br />
-SCSI2Pi compiles with g++ and/or clang++ on a Linux PC (amd64 or aarch64), on FreeBSD 14.1 and NetBSD 10.0, provided that packages like GNU make, g++/clang++, protobuf and spdlog are installed. In particular with FreeBSD and NetBSD the latest compiler versions have to be used. On macos 15 everything compiles as long as the include and library paths for the required homebrew packages are set correctly.<br />
+SCSI2Pi tries to be as platform independent as possible, and therefore also compiles on numerous non-Pi platforms. You can run the unit tests and use some of the binaries for testing purposes. You can even use <em>s2ptool</em> to execute SCSI commands within the s2p process. Or you run s2pctl on your local PC and connect to your Pi with the -h option.<br />
+SCSI2Pi compiles with g++ and/or clang++ on a Linux PC (amd64 or aarch64), on recent released of FreeBSD, NetBSd and even macOS, provided that packages like GNU make, g++/clang++, protobuf and spdlog are installed. On macOS ensure that the include and library paths for the required homebrew packages are set correctly.<br />
 
 = Using an alternative compiler/linker =
 
-The clang++ compiler is faster than g++ and needs less memory. You change the compiler like this:
+clang++ compiles faster than g++ and needs less memory. You change the compiler like this:
 ```
 make CXX=clang++
 ```

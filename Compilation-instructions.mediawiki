@@ -27,7 +27,7 @@ SCSI2Pi compiles with g++ and clang++ and supports 32 and 64 bit operating syste
 
 = Compiling, testing and running on non-Pi platforms =
 
-SCSI2Pi tries to be as platform independent as possible, and therefore also compiles on numerous non-Pi platforms. You can run the unit tests and use some of the binaries. You can even use <em>s2ptool</em> to execute SCSI commands within the s2p process. Or you run s2pctl on your local PC and connect to your Pi with the -h option.<br />
+SCSI2Pi tries to be as platform independent as possible, and therefore also compiles on numerous non-Pi platforms. You can run the unit tests and use some of the binaries. You can even use <em>s2ptool</em> to execute SCSI commands within the s2p process. Or you run <em>s2pctl</em> on your local PC or Mac and connect to your Pi with the -h option.<br />
 SCSI2Pi compiles with g++ and/or clang++ on a Linux PC (amd64 or aarch64), on up to date releases of FreeBSD, NetBSd and even macOS, provided that packages like GNU make, g++/clang++, protobuf and spdlog are installed. On macOS ensure that the include and library paths for the required homebrew packages are set correctly.<br />
 
 = Using an alternative compiler/linker =
@@ -36,7 +36,7 @@ clang++ compiles faster than g++ and needs less memory. You change the compiler 
 ```
 make CXX=clang++
 ```
-Note that on some platforms with clang++ linking may fail because the protobuf library was built with a different toolchain than clang++. In such a case, use g++.<br />
+Note that on some platforms using clang++ may fail because the protobuf library was built with a different toolchain than clang++. In such a case, simply use g++.<br />
 <br />
 Linkers like "mold", "gold" or "lld" are faster than the regular "bfd" linker. You select the linker with the LDFLAGS, e.g.:
 ```

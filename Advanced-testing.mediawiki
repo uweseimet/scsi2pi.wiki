@@ -9,15 +9,15 @@ There is a drawback with this approach, though: You need two Pis and two PiSCSI 
 
 = The SCSI2Pi "in-process" bus =
 
-You can actually do that! SCSI2Pi features a special bus called "in-process bus", which replaces real bus hardware for testing purposes. Essentially, the in-process bus remembers all bus signals in memory. An initiator and a target in the same process communicate via this bus like they do when running on separate computers or devices. No Pi hardware is required, because the in-process bus completely replaces it.<br />
-The SCSI2Pi initiator tools <em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto</em> are all prepared to use an in-process bus instead of real hardware in order to send SCSI commands and the related data.
+You can actually do that! SCSI2Pi features a special bus called "in-process bus". Essentially, this bus remembers all bus signals in memory. An initiator and a target in the same process communicate via this bus like they do when running on separate computers or devices. The in-process bus completely replaces any Pi hardware, which makes it extremely valuable for development and testing purposes.<br />
+The SCSI2Pi initiator tools <em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto</em> are all prepared to use an in-process bus instead of real hardware.
 
 = Running in-process tests =
 
-With <em>s2ptool</em> (before SCSI2Pi 4.1 called <em>in_process_test</em>) you can run such a test. The tool creates an <em>s2p</em> instance and an instance of an initiator tool, e.g. <em>s2pexec</em>, in the same process. Both instances are connected by an in-process bus. They run against each other as if they were running on two Pis, connected via SCSI. This setup works on any platform you can compile SCSI2Pi on, i.e. also on any Linux or BSD PC, or even a Mac.<br />
+With <em>s2ptool</em> you can run such a test. The tool creates an <em>s2p</em> instance and an instance of an initiator tool, e.g. <em>s2pexec</em>, in the same process. Both instances are connected by an in-process bus. They run against each other as if they were connected by SCSI hardware. This setup works on any platform you can compile SCSI2Pi on, i.e. also on any Linux or BSD PC, and even on a Mac.<br />
 When launching <em>s2ptool</em> you can provide a separate set of command line options for <em>s2p</em> and the respective initiator tool. When running <em>s2pctl</em> against <em>s2p</em> in-process there is a regular network connection between <em>s2p</em> and <em>s2pctl</em>. With the <em>--log-signals/-l</em> option in log level <em>trace</em> you enable bus signal logging. Note that logging bus signals is very verbose.
 
-= In-process test initiator/target example =
+= In-process initiator/target example =
 
 You can run <em>s2pdump</em> against <em>s2p</em> like this:<br />
 
@@ -25,7 +25,7 @@ You can run <em>s2pdump</em> against <em>s2p</em> like this:<br />
 >s2ptool -c s2pdump -s "-i 0 services" -a "-I -i 0"
 ```
 With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup options, which are identical with the options you would use on the command line. <em>-c</em> supports either <em>s2pdump</em>, <em>s2pexec</em> or <em>s2pproto</em> as the initiator client.<br />
-The output resulting from the previous example looks similar to this:
+The output resulting from the previous example looks like this:
 ```
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
 Version 5.0
@@ -36,30 +36,31 @@ Copyright (C) 2021-2025 Uwe Seimet
 [info] Validating: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
 [info] Executing: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
 [info] Attached SCHS 0:0
-[info] +----+-----+------+-------------------------------------
-[info] | ID | LUN | TYPE | IMAGE FILE
-[info] +----+-----+------+-------------------------------------
-[info] |  0 |   0 | SCHS | Host Services
-[info] +----+-----+------+-------------------------------------
-Note: No board hardware support, only client interface calls are supported
+[info] +--------+------+-------------------------------------
+[info] | ID:LUN | Type | Image File/Device File/Description
+[info] +--------+------+-------------------------------------
+[info] |  0:0   | SCHS | Host Services
+[info] +--------+------+-------------------------------------
 ----------------------------------------
-Board ID is 7
+Board (initiator) ID is 7
 ----------------------------------------
 Checking SCSI target ID:LUN 0:0
+
+INQUIRY product data:
 Vendor:               'SCSI2Pi '
 Product:              'Host Services   '
-Revision:             '0410'
+Revision:             '0500'
 Device Type:          Processor
 SCSI Level:           SPC-3
 Response Data Format: SCSI-2
 Removable:            No
 
-Device properties for s2p property file:
+Device properties for s2p properties file:
 device.0.type=SCHS
-device.0.product_name=SCSI2Pi:Host Services:0410
-device.0.mode_page.32=20:08:01:00:7c:00:11:15:2c:20
+device.0.product_name=SCSI2Pi:Host Services:0500
+device.0.mode_page.32=20:08:01:00:7d:02:01:0a:1e:34
 ```
-First <em>s2p</em> was started, followed by <em>s2pdump</em>. <em>s2pdump</em> sent a SCSI INQUIRY command to the host services device created by <em>s2p</em> and displayed the device information and the mode pages of the host services in property file format.<br />
+First <em>s2p</em> was started, followed by <em>s2pdump</em>. <em>s2pdump</em> sent a SCSI INQUIRY command to the host services device created by <em>s2p</em> and displayed the device information and the mode pages of the host services in properties file format.<br />
 
 You can also run <em>s2pexec</em> against <em>s2p</em> in-process, e.g. in interactive mode.
 ```
@@ -73,11 +74,11 @@ Copyright (C) 2021-2025 Uwe Seimet
 [info] Validating: operation=ATTACH, device=0:0, device parameters='file=test.hds'
 [info] Executing: operation=ATTACH, device=0:0, device parameters='file=test.hds'
 [info] Attached SCHD 0:0
-[info] +----+-----+------+-------------------------------------
-[info] | ID | LUN | TYPE | IMAGE FILE
-[info] +----+-----+------+-------------------------------------
-[info] |  0 |   0 | SCHD | /home/us/images/test.hds
-[info] +----+-----+------+-------------------------------------
+[info] +--------+------+-------------------------------------
+[info] | ID:LUN | Type | Image File/Device File/Description
+[info] +--------+------+-------------------------------------
+[info] |  0:0   | SCHD | /home/us/images/test.hds
+[info] +--------+------+-------------------------------------
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
 Version 5.0
 Copyright (C) 2023-2025 Uwe Seimet
@@ -89,7 +90,7 @@ You can now enter SCSI commands, which are executed by <em>s2p</em> without any 
 s2pexec>-i 0 -c 12:00:00:00:30:00
 00000000  00:00:02:02:1f:00:00:00:53:43:53:49:32:50:69:20  '........SCSI2Pi '
 00000010  53:43:53:49:20:48:44:20:31:36:20:4d:69:42:20:20  'SCSI HD 16 MiB  '
-00000020  30:32:30:31                                      '0400'
+00000020  30:35:30:30                                      '0500'
 s2pexec>-c 08:00:00:03:01:00
 00000000  f8:0f:ff:0f:03:00:04:00:05:00:06:00:07:00:08:00  '................'
 00000010  09:00:0a:00:0b:00:0c:00:0d:00:0e:00:0f:00:10:00  '................'
@@ -117,11 +118,11 @@ Copyright (C) 2021-2025 Uwe Seimet
 [info] Validating: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
 [info] Executing: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
 [info] Attached SCLP 5:0
-[info] +----+-----+------+-------------------------------------
-[info] | ID | LUN | TYPE | IMAGE FILE
-[info] +----+-----+------+-------------------------------------
-[info] |  5 |   0 | SCLP | SCSI Printer
-[info] +----+-----+------+-------------------------------------
+[info] +--------+------+-------------------------------------
+[info] | ID:LUN | Type | Image File/Device File/Description
+[info] +--------+------+-------------------------------------
+[info] |  5:0   | SCLP | SCSI Printer
+[info] +--------+------+-------------------------------------
 Note: No board hardware support, only client interface calls are supported
 [info] Detached all devices
 ```
@@ -158,7 +159,7 @@ With <em>s2pexec</em> you can send the commands in this script to your device:
 00000000  00:01:1f:1f:00:00:02:00                          '........'
 00000000  00:00:47:c7:00:00:08:00                          '..G.....'
 ```
-Or you run an in-process test, which you can do on any platform SCSI2Pi compiles on, because a Pi is not needed:
+Or you run an in-process test, which you can do on any platform SCSI2Pi compiles on, without the need for a Pi:
 ```
 >s2ptool -s "-i 0 test.hds" < script.txt
 ```

@@ -23,7 +23,7 @@ Debug builds have assertions enabled and run slower, but they compile faster.<br
 
 = Compiling, testing and running on a Raspberry Pi =
 
-SCSI2Pi compiles with g++ and clang++ and supports 32 and 64 bit operating systems. After a successful <em>make</em> you can compile and run the unit tests with <em>make test</em>.
+SCSI2Pi compiles with g++ and clang++ and supports 32 and 64 bit operating systems. You can compile and run the unit tests with <em>make test</em>.
 
 = Compiling, testing and running on non-Pi platforms =
 

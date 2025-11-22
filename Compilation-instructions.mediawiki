@@ -10,7 +10,13 @@ cd scsi2pi
 git checkout develop
 make
 ```
-This will run an optimized build for all binaries. You get a debug build with
+This will run an optimized build for all SCSI2Pi binaries.
+
+You can use the standard <em>make</em> options to speed up the compilation on multicore machines, e.g.:
+```
+make -j8
+```
+You get a debug build with
 ```
 make DEBUG=1
 ```

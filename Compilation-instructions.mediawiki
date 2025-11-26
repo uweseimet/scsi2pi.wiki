@@ -26,6 +26,7 @@ Debug builds have assertions enabled and run slower, but they compile faster.
 
 If you only want to build a subset of the binaries, specify the respective build targets, e.g.
 ```
+cd cpp
 make s2p s2pctl
 ```
 <em>sudo make install</em> installs the binaries and manpages in /opt/scsi2pi.  <em>make help</em> displays information on the available build targets.

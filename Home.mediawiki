@@ -11,11 +11,11 @@ There was also no interest in further exploiting the initiator mode feature of t
 
 = SCSI2Pi goals =
 
-The intention of SCSI2Pi is not to completely replace the PiSCSI software, but to improve the SCSI/SASI emulation and to address compatibility and perfomance issues. SCSI2Pi focuses on vintage computers like Macs, Ataris, Amigas, workstations and on samplers. There is no support for the X68000, in particular not for the host bridge (SCBR) device. In PiSCSI the related code has always been in a bad shape, and nobody has been willing to test it. The other PiSCSI features (and many more like SASI or streamer support) are supported by SCSI2Pi - many of these I implemented anyway ;-).
+The intention of SCSI2Pi is to replace the PiSCSI emulation backend, to improve the emulation and to address compatibility and perfomance issues. SCSI2Pi focuses on vintage computers like Macs, Ataris, Amigas, workstations and on samplers. There is no support for the X68000, in particular not for the host bridge (SCBR) device. In PiSCSI nobody wanted to maintain the respective code. The other PiSCSI features (and many more like SASI or streamer support) are supported by SCSI2Pi - most of these I implemented anyway ;-).
 
 = How to switch between PiSCSI and SCSI2Pi =
 
-SCSI2Pi replaces the PiSCSI emulation backend. Simply by installing a binary package your PiSCSI web UI profits from a more powerful emulation. No time-consuming compilation is required. If need should be, you can switch back to the PiSCSI backend any time by de-installing SCSI2Pi.<br />
+SCSI2Pi replaces the PiSCSI emulation backend. By installing a binary Debian package, your PiSCSI web UI profits from a more powerful emulation. No time-consuming compilation is required. If need should be, you can switch back to the PiSCSI backend any time by de-installing SCSI2Pi.<br />
 In case you have to switch back to PiSCSI I would appreciate your feedback on any issues caused by SCSI2Pi which you do not observe with PiSCSI 24.04.01, which is the last PiSCSI release I have contributed to. Just create a SCSI2Pi GitHub ticket with details on what is working with PiSCSI but not with SCSI2Pi, or open a discussion. But please note: The SCSI2Pi project only accepts tickets that target SCSI2Pi, but none related to PiSCSI.<br />
 Even though I cannot give any guarantees I will try to stay compatible with PiSCSI on the one hand while on the other hand offering new features. This also applies to the <a href="https://www.scsi2pi.net/en/app.html">SCSI Control Android app</a>, which supports both SCSI2Pi and PiSCSI.<br />
 Being compatible with PiSCSI also means being compatible with most of the documentation on the <a href="https://github.com/PiSCSI/piscsi/wiki">PiSCSI Wiki</a>.

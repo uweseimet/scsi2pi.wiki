@@ -6,8 +6,9 @@ SCSI2Pi emulates SCSI or SASI devices like hard drives, MO drives, CD-ROM drives
 
 = How is SCSI2Pi related to PiSCSI? =
 
-Within the PiSCSI project the interest in replacing outdated, often buggy or unnecessary/unused code was rather low. In addition, code reviewers were missing, which resulted in a rather long PR backlog, slowing down the release cycle. Long promised features have never been addressed. This is why I decided to improve the emulation in a separate project. The major part of the PiSCSI emulation codebase has been contributed by me anyway.<br />
-There was also no interest in further exploiting the initiator mode feature of the PiSCSI/RaSCSI FULLSPEC board. This mode, together with new SCSI2Pi command line tools, offers solutions for use cases that have never been addressed before and helps with advanced testing.
+In the PiSCSI project the interest in replacing outdated, often buggy or unnecessary/unused code was rather low. In addition, code reviewers were missing, which resulted in a rather long PR backlog, slowing down the release cycle. Long promised features have never been addressed. This is why I decided to improve the emulation in a separate project. The major part of the PiSCSI emulation codebase has been contributed by me anyway.<br />
+There was also no interest in exploiting the initiator mode feature of the PiSCSI/RaSCSI FULLSPEC board. This mode, together with new SCSI2Pi command line tools, offers solutions for use cases that have never been addressed before. I t also helps with advanced testing, because you can test SCSI2Pi against itself, even without any Pi hardware.<br />
+See the <a href="https://www.scsi2pi.net/en/piscsi_comparison.html">SCSI2Pi/PiSCSI comparison</a> for information on the presumably most important differences.
 
 = How to switch between PiSCSI and SCSI2Pi =
 

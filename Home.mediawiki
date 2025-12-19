@@ -9,10 +9,6 @@ SCSI2Pi emulates SCSI or SASI devices like hard drives, MO drives, CD-ROM drives
 Within the PiSCSI project the interest in replacing outdated, often buggy or unnecessary/unused code was rather low. In addition, code reviewers were missing, which resulted in a rather long PR backlog, slowing down the release cycle. Long promised features have never been addressed. This is why I decided to improve the emulation in a separate project. The major part of the PiSCSI emulation codebase has been contributed by me anyway.<br />
 There was also no interest in further exploiting the initiator mode feature of the PiSCSI/RaSCSI FULLSPEC board. This mode, together with new SCSI2Pi command line tools, offers solutions for use cases that have never been addressed before and helps with advanced testing.
 
-= SCSI2Pi goals =
-
-The intention of SCSI2Pi is to replace the PiSCSI emulation backend, to improve the emulation and to address compatibility and perfomance issues. SCSI2Pi focuses on vintage computers like Macs, Ataris, Amigas, workstations and on samplers. There is no support for the X68000, in particular not for the host bridge (SCBR) device. In PiSCSI nobody wanted to maintain the respective code. The other PiSCSI features (and many more like SASI or streamer support) are supported by SCSI2Pi - most of these I implemented anyway ;-).
-
 = How to switch between PiSCSI and SCSI2Pi =
 
 SCSI2Pi replaces the PiSCSI emulation backend. By installing a binary Debian package, your PiSCSI web UI profits from a more powerful emulation. No time-consuming compilation is required. If need should be, you can switch back to the PiSCSI backend any time by de-installing SCSI2Pi.<br />

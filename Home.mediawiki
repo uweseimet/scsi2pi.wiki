@@ -1,8 +1,8 @@
 = What is SCSI2Pi? =
 
-SCSI2Pi is the further deveopment the <a href="https://github.com/PiSCSI/piscsi">PiSCSI software</a>. SCSI2Pi is compatible with the PiSCSI web UI and the <a href="https://www.scsi2pi.net/en/app.html">SCSI Control app</a>.<br />
+SCSI2Pi is the further deveopment the <a href="https://github.com/PiSCSI/piscsi">PiSCSI software</a>. SCSI2Pi is <a href="https://www.scsi2pi.net/en/tips_and_tricks.html">compatible with the PiSCSI web UI</a> and the <a href="https://www.scsi2pi.net/en/app.html">SCSI Control app</a>.<br />
 You can install SCSI2pi standalone or switch from PiSCSI to SCSI2Pi (or back, if needed) in seconds, simply by installing/de-installing a Debian package with the binaries.<br />
-SCSI2Pi emulates SCSI or SASI devices like hard drives, MO drives, CD-ROM drives, streamers, printers, network adapters or a realtime clock. You can easily add a range of devices to computers like old Macs, Atari ST/TT/Falcon, Amigas, old PCs, workstations or samplers. SCSI2Pi offers <a href="https://www.scsi2pi.net/en/scsi2pi.html>numerous extensions</a>, new devices, performance and configuration improvements as well as bug fixes. Unique features like a SCSI-to-USB bridge and advanced streamer support presumably make SCSI2Pi the most versatile SCSI emulation.<br />
+SCSI2Pi emulates SCSI or SASI devices like hard drives, MO drives, CD-ROM drives, streamers (tape drives), printers, network adapters or a realtime clock. You can easily add a range of devices to computers like old Macs, Atari ST/TT/Falcon, Amigas, old PCs, workstations or samplers. SCSI2Pi offers <a href="https://www.scsi2pi.net/en/scsi2pi.html>numerous extensions</a>, new devices, performance and configuration improvements as well as bug fixes. Unique features like a SCSI-to-USB bridge and advanced streamer support presumably make SCSI2Pi the most versatile SCSI emulation.<br />
 
 = How is SCSI2Pi related to PiSCSI? =
 
@@ -12,8 +12,8 @@ See the <a href="https://www.scsi2pi.net/en/piscsi_comparison.html">SCSI2Pi/PiSC
 
 = How to switch between PiSCSI and SCSI2Pi =
 
-SCSI2Pi replaces the PiSCSI emulation backend. By installing a binary Debian package, your PiSCSI web UI profits from a more powerful emulation. No time-consuming compilation is required. If need should be, you can switch back to the PiSCSI backend any time by de-installing SCSI2Pi.<br />
-In case you have to switch back to PiSCSI I would appreciate your feedback on any issues caused by SCSI2Pi which you do not observe with PiSCSI 24.04.01, which is the last PiSCSI release I have contributed to. Just create a SCSI2Pi GitHub ticket with details on what is working with PiSCSI but not with SCSI2Pi, or open a discussion. But please note: The SCSI2Pi project only accepts tickets that target SCSI2Pi, but none related to PiSCSI.<br />
+SCSI2Pi replaces the PiSCSI emulation backend. By installing a binary Debian package, your PiSCSI web UI profits from a more powerful emulation. No time-consuming compilation is required. If need should be, you can switch back to the PiSCSI backend any time.<br />
+In case you have to switch back to PiSCSI I would appreciate your feedback on any issues caused by SCSI2Pi which you do not observe with PiSCSI 24.04.01, which is the last PiSCSI release I have contributed to. Just create a SCSI2Pi GitHub ticket with details on what is working with PiSCSI but not with SCSI2Pi, or open a discussion.<br />
 Even though I cannot give any guarantees I will try to stay compatible with PiSCSI on the one hand while on the other hand offering new features. This also applies to the <a href="https://www.scsi2pi.net/en/app.html">SCSI Control Android app</a>, which supports both SCSI2Pi and PiSCSI.<br />
 Being compatible with PiSCSI also means being compatible with most of the documentation on the <a href="https://github.com/PiSCSI/piscsi/wiki">PiSCSI Wiki</a>.
 
@@ -24,4 +24,4 @@ The <a href="https://www.scsi2pi.net">SCSI2Pi website</a> addresses both users a
 = Contributing to SCSI2Pi =
 
 If you are interested in the Pi and/or SCSI/SASI, in modern C++ and platform-independent programming, you are welcome as a contributor, be it as a developer, a C++ code reviewer or a tester.<br />
-Did I just say "platform independent programming", even though SCSI2Pi is about the Pi? I did indeed, because I ensure that the SCSI2Pi code also compiles and partially runs on regular Linux PCs, on FreeBSD, NetBSD and even on macOS. Some of the tools offered by SCSI2Pi can even be used with USB drives connected to a Linux PC. Platform independence is important for developers and for testing, because the more powerful your development machine, the better. A PC provides a much better development environment than a Pi.
+SCSI2Pi also compiles and partially runs on regular Linux PCs, on FreeBSD, NetBSD and even on macOS. Some of the tools offered by SCSI2Pi can even be used with USB drives connected to a Linux PC. Platform independence is important for developers and for testing, because the more powerful your development machine, the better. A PC provides a much better development environment than a Pi.

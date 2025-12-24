@@ -37,7 +37,7 @@ SCSI2Pi compiles with g++ and clang++ and supports 32 and 64 bit operating syste
 = Compiling, testing and running on non-Pi platforms =
 
 SCSI2Pi tries to be as platform independent as possible, and therefore also compiles on numerous non-Pi platforms. You can run the unit tests and use some of the binaries. You can even use <em>s2ptool</em> to execute SCSI commands within the s2p process. Or you run <em>s2pctl</em> on your local PC or Mac and connect to your Pi with the -h option.<br />
-SCSI2Pi compiles with g++ and/or clang++ on a Linux PC (amd64 or aarch64), on up to date releases of FreeBSD, NetBSD, OpenBSD and macOS, provided that packages like GNU make, g++/clang++, protobuf and spdlog are installed. On macOS ensure that the include and library paths for the required homebrew packages are set correctly.
+SCSI2Pi compiles with g++ and/or clang++ on various Linux distributions and on up to date releases of FreeBSD, NetBSD, OpenBSD and macOS, provided that packages like GNU make, g++/clang++, protobuf and spdlog are installed. On macOS ensure that the include and library paths for the required homebrew packages are set correctly.
 
 
 = Using an alternative compiler/linker =

@@ -1,6 +1,6 @@
 = Building from the sources =
 
-Using the binary <a href="https://www.scsi2pi.net/en/downloads.html">Debian packages</a> is the fastest way to install or update SCSI2Pi. If you want to compile the sources yourself, run
+Using the binary <a href="https://www.scsi2pi.net/en/downloads.html">Debian packages</a> is the fastest way to install or update SCSI2Pi. If you want to compile the sources yourself, e.g. for Ubuntu or Manjaro Linux, run
 ```
 >make
 ```

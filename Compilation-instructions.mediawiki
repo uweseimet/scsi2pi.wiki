@@ -64,4 +64,4 @@ The SCSI2Pi binaries can be further optimized/shrunk by enabling link-time optim
 export EXTRA_FLAGS="-flto"
 ```
 
-With this setting the amount of memory and the time needed for compiling and linking increase. On Pis with only 512 MB of main memory this optimization cannot be used. The <a href="https://www.scsi2pi.net/en/installation.html">SCSI2Pi binary packages</a> are built with this optimization.
+With this setting the amount of memory and the time needed for compiling and linking increase. When compiling on Pis with only 512 MB of main memory this optimization cannot be used because the linker will require more memory than available. The <a href="https://www.scsi2pi.net/en/installation.html">SCSI2Pi binary packages</a> are built with this optimization.

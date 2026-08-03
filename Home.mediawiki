@@ -24,4 +24,4 @@ The <a href="https://www.scsi2pi.net">SCSI2Pi website</a> addresses both users a
 = Contributing to SCSI2Pi =
 
 If you are interested in the Pi and/or SCSI/SASI, in modern C++ and platform-independent programming, you are welcome as a contributor, be it as a developer, a C++ code reviewer or a tester.<br />
-SCSI2Pi also compiles and partially runs on regular Linux PCs, on FreeBSD, NetBSD and macOS. Some of the SCSI2Pi tools can even be used with USB drives connected to a Linux PC. Platform-independence is important for developers and for testing, because the more powerful your development machine, the better. A PC provides a much better development environment than a Pi, e.g. the Eclipse IDE.
+SCSI2Pi also compiles and partially runs on regular Linux PCs, on FreeBSD, NetBSD and macOS. Some of the SCSI2Pi tools can even be used with USB drives connected to a Linux PC. Platform-independence is important for developers and for testing, because the more powerful your development machine, the better. A PC provides a much better development environment than a Pi, e.g. when using the Eclipse IDE.

@@ -57,15 +57,3 @@ export LDFLAGS="-fuse-ld=lld"
 ```
 
 Of the linkers listed above <em>mold</em> is the fastest, followed by <em>lld</em>. On a Pi Zero alternative linkers save several minutes of build time.
-
-
-= Link-time optimization =
-
-The SCSI2Pi binaries can be further optimized/shrunk by enabling link-time optimization:
-```
-export EXTRA_FLAGS="-flto"
-```
-
-With this setting the amount of memory and the time needed for compiling and linking increase. Make sure to use <em>gcc-ar</em> or <em>llvm-ar</em>, respectively, instead of <em>ar</em>.
-
-When compiling on Pis with only 512 MB of main memory, link-time optimization cannot be used because the linker will require more memory than available. All <a href="https://www.scsi2pi.net/en/installation.html">SCSI2Pi binary packages</a> have been built with this optimization.

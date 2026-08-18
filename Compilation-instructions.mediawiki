@@ -26,8 +26,6 @@ You get a debug build with
 ```
 make DEBUG=1
 ```
-Debug builds have assertions enabled and run slower, but they compile faster.
-
 If you only want to build a subset of the binaries, specify the respective build targets, e.g.
 ```
 make -C cpp s2p s2pctl
@@ -41,7 +39,7 @@ SCSI2Pi compiles with g++ and clang++ and supports 32-bit and 64-bit operating s
 = Compiling, testing and running on non-Pi platforms =
 
 SCSI2Pi tries to be platform-independent, and therefore also compiles on numerous non-Pi platforms. You can run the unit tests and use some of the tools. You can run, for example, <em>s2pctl</em> on your local Linux/BSD PC or Mac and connect to your Pi with the -h option. You can even use <em>s2ptool</em> to execute SCSI commands within the s2p process.<br />
-SCSI2Pi compiles with g++ and/or clang++ on numerous Linux distributions and on up-to-date releases of FreeBSD, NetBSD, OpenBSD and macOS, provided that packages like GNU make, g++/clang++, protobuf and spdlog are installed. On macOS ensure that the include and library paths for the required homebrew packages are set correctly.
+SCSI2Pi compiles with g++ and/or clang++ on numerous Linux distributions and on up-to-date releases of FreeBSD, NetBSD, OpenBSD and macOS, provided that packages like GNU make, g++/clang++, protobuf and spdlog are installed. On non-Linux platforms make sure that the include and library paths for the required packages are set correctly.
 
 
 = Using an alternative compiler/linker =
@@ -50,7 +48,7 @@ clang++ compiles faster than g++ and needs less memory. You change the compiler 
 ```
 make CXX=clang++
 ```
-Note that on some platforms using clang++ may fail because the protobuf library was built with a different toolchain than clang++. In such a case, simply use g++.
+Note that on some platforms using clang++ may fail because the protobuf library was built with a different toolchain than clang++. In such a case, simply use g++ or c++.
 
 
 Linkers like "mold", "gold" or "lld" are faster than the regular "bfd" linker. You select the linker with the LDFLAGS, e.g.:

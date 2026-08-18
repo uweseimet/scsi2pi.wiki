@@ -56,4 +56,4 @@ Linkers like <em>mold</em>, <em>gold</em> or <em>lld</em> are faster than the re
 export LDFLAGS="-fuse-ld=lld"
 ```
 
-Of the linkers listed above <em>mold</em> is the fastest, followed by <em>lld</em>. On a Pi Zero alternative linkers save several minutes of build time.
+Of the linkers listed above <em>mold</em> is the fastest, followed by <em>lld</em>. On a small Pi alternative linkers save several minutes of build time.

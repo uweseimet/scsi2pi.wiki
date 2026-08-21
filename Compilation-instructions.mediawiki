@@ -4,9 +4,9 @@ __TOC__
 
 For Raspberry Pi OS Bullseye/Bookworm/Trixie highly optimized 32-bit and 64-bit <a href="https://www.scsi2pi.net/en/installation.html>binary Debian packages</a> are provided.
 
-In order to build SCSI2Pi from the sources, for Pi and non-Pi platforms, a lean build process based on GNU make is used. Simply run <em>make</em> in the top-level folder.
+In order to build SCSI2Pi from the sources, a lean build process based on GNU make is used. Simply run <em>make</em> in the top-level folder.
 
-Before the first build, you may have to install some additional packages.
+Before the first build, you may have to install some additional packages, e.g.
 ```
 sudo apt install -y g++ make protobuf-compiler libspdlog-dev libgmock-dev
 git clone https://github.com/uweseimet/scsi2pi
@@ -30,7 +30,7 @@ If you only want to build a subset of the binaries, specify the respective build
 ```
 make -C cpp s2p s2pctl
 ```
-<em>sudo make install</em> installs the binaries and manpages in /opt/scsi2pi.  <em>make help</em> displays information on the available build targets.
+<em>sudo make install</em> installs the binaries and manpages, by default in /opt/scsi2pi. <em>make help</em> displays information on the available build targets.
 
 = Compiling, testing and running on a Raspberry Pi =
 

@@ -30,7 +30,7 @@ If you only want to build a subset of the binaries, specify the respective build
 ```
 make -C cpp s2p s2pctl
 ```
-<em>sudo make install</em> installs the binaries and manpages, by default in /opt/scsi2pi. <em>make help</em> displays information on the available build targets.
+<em>sudo make install</em> installs the binaries and the manpages, by default in <em>/opt/scsi2pi</em>. <em>make help</em> displays information on the available build targets.
 
 = Compiling, testing and running on a Raspberry Pi =
 

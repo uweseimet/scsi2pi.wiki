@@ -41,7 +41,7 @@ SCSI2Pi compiles on numerous Linux distributions and on up-to-date releases of F
 
 = Using an alternative compiler/linker =
 
-clang++ compiles faster than g++ and needs less memory. You change the compiler like this:
+clang++ compiles faster than g++ and needs less memory. You select the compiler like this:
 ```
 make CXX=clang++
 ```

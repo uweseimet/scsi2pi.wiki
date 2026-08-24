@@ -11,7 +11,6 @@ Before the first build you may have to install some additional packages, e.g.
 sudo apt install -y g++ make protobuf-compiler libspdlog-dev
 git clone https://github.com/uweseimet/scsi2pi
 cd scsi2pi
-git checkout develop
 make
 ```
 This will start an optimized build for all SCSI2Pi binaries. The resulting binaries are placed in <em>build/bin</em>. The <em>s2p</em> binary supports both the FULLSPEC and the STANDARD board, the latter with the <em>--standard-board/-S</em> option, see https://www.scsi2pi.net/en/tips_and_tricks.html. Naturally, running the initiator mode tools requires a FULLSPEC board.

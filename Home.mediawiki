@@ -1,6 +1,6 @@
 = What is SCSI2Pi? =
 
-SCSI2Pi is the further development of the <a href="https://github.com/PiSCSI/piscsi">PiSCSI software</a>. SCSI2Pi is <a href="https://www.scsi2pi.net/en/tips_and_tricks.html">compatible with the PiSCSI web UI</a> and the <a href="https://www.scsi2pi.net/en/app.html">SCSI Control app</a>.<br />
+SCSI2Pi is a further development of the <a href="https://github.com/PiSCSI/piscsi">PiSCSI software</a>, providing additional and improved device types. SCSI2Pi is <a href="https://www.scsi2pi.net/en/tips_and_tricks.html">compatible with the PiSCSI web UI</a> and the <a href="https://www.scsi2pi.net/en/app.html">SCSI Control app</a>.<br />
 You can install SCSI2pi standalone or switch from PiSCSI to SCSI2Pi (or back, if needed) in seconds, simply by installing/de-installing a Debian package with the binaries.<br />
 SCSI2Pi emulates SCSI or SASI devices like hard drives, MO drives, CD-ROM drives, streamers (tape drives), printers, network adapters or a realtime clock. You can easily add a range of devices to computers like old Macs, Atari ST/TT/Falcon, Amigas, old PCs, workstations or samplers. SCSI2Pi offers <a href="https://www.scsi2pi.net/en/scsi2pi.html>numerous extensions</a>, new devices, performance and configuration improvements as well as bug fixes. Unique features like a SCSI-to-USB bridge and advanced streamer support presumably make SCSI2Pi the most versatile SCSI emulation.<br />
 

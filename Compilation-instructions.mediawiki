@@ -14,7 +14,7 @@ cd scsi2pi
 git checkout develop
 make
 ```
-This will start an optimized build for all SCSI2Pi binaries. The resulting s2p binary supports both the FULLSPEC and the STANDARD board, the latter with the --standard-board/-S setting, see https://www.scsi2pi.net/en/tips_and_tricks.html. Naturally, using the initiator mode tools requires a FULLSPEC board.
+This will start an optimized build for all SCSI2Pi binaries. The resulting binaries are placed in <em>build/bin</em>. The <em>s2p</em> binary supports both the FULLSPEC and the STANDARD board, the latter with the <em>--standard-board/-S</em> option, see https://www.scsi2pi.net/en/tips_and_tricks.html. Naturally, running the initiator mode tools requires a FULLSPEC board.
 
 You can use the standard <em>make</em> options to speed up the compilation on multicore machines, e.g.:
 ```
@@ -22,7 +22,7 @@ make -j8
 ```
 Note that this requires at least 1 GiB of memory.
 
-You get debug-enabled, not optimized binaries with
+You get non-optimized binaries with debug symbols with
 ```
 make DEBUG=1
 ```

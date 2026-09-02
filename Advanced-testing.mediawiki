@@ -28,10 +28,10 @@ With <em>-s</em> and <em>-a</em> you specify the <em>s2p</em> and target startup
 The output resulting from the previous example looks like this:
 ```
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 5.0
+Version 6.5-devel
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
-Copyright (C) 2021-2025 Uwe Seimet
+Copyright (C) 2021-2026 Uwe Seimet
 [info] Set log level to 'info'
 [info] Validating: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
 [info] Executing: operation=ATTACH, device=0:0, type=UNDEFINED, device parameters='file=services', vendor='', product='', revision='', block size=0
@@ -44,20 +44,20 @@ Copyright (C) 2021-2025 Uwe Seimet
 ----------------------------------------
 Board (initiator) ID is 7
 ----------------------------------------
-Checking SCSI target ID:LUN 0:0
+Checking target ID:LUN 0:0
 
 INQUIRY product data:
 Vendor:               'SCSI2Pi '
 Product:              'Host Services   '
-Revision:             '0500'
+Revision:             '0650'
 Device Type:          Processor
 SCSI Level:           SPC-3
 Response Data Format: SCSI-2
 Removable:            No
 
-Device properties for s2p properties file:
+Device properties for s2p configuration file, usually '/etc/s2p.conf':
 device.0.type=SCHS
-device.0.product_name=SCSI2Pi:Host Services:0500
+device.0.product_name=SCSI2Pi:Host Services:0640
 device.0.mode_page.32=20:08:01:00:7d:02:01:0a:1e:34
 ```
 First <em>s2p</em> was started, followed by <em>s2pdump</em>. <em>s2pdump</em> sent a SCSI INQUIRY command to the host services device created by <em>s2p</em> and displayed the device information and the mode pages of the host services in properties file format.<br />
@@ -66,7 +66,7 @@ You can also run <em>s2pexec</em> against <em>s2p</em> in-process, e.g. in inter
 ```
 >s2ptool -s "-i 0 test.hds"
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 5.0
+Version 6.4
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2025 Uwe Seimet
@@ -80,8 +80,8 @@ Copyright (C) 2021-2025 Uwe Seimet
 [info] |  0:0   | SCHD | /home/us/images/test.hds
 [info] +--------+------+-------------------------------------
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 5.0
-Copyright (C) 2023-2025 Uwe Seimet
+Version 6.4
+Copyright (C) 2023-2026 Uwe Seimet
 Entering interactive mode, Ctrl-D, "exit" or "quit" to quit
 s2pexec>
 ```
@@ -90,7 +90,7 @@ You can now enter SCSI commands, which are executed by <em>s2p</em> without any 
 s2pexec>-i 0 -c 12:00:00:00:30:00
 00000000  00:00:02:02:1f:00:00:00:53:43:53:49:32:50:69:20  '........SCSI2Pi '
 00000010  53:43:53:49:20:48:44:20:31:36:20:4d:69:42:20:20  'SCSI HD 16 MiB  '
-00000020  30:35:30:30                                      '0500'
+00000020  30:36:34:30                                      '0640'
 s2pexec>-c 08:00:00:03:01:00
 00000000  f8:0f:ff:0f:03:00:04:00:05:00:06:00:07:00:08:00  '................'
 00000010  09:00:0a:00:0b:00:0c:00:0d:00:0e:00:0f:00:10:00  '................'
@@ -110,7 +110,7 @@ As an in-process test you can also run <em>s2pctl</em> against <em>s2p</em>.
 ```
 >s2ptool -c s2pctl -s "-i 5 printer" -a "--detach-all"
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 5.0
+Version 6.4
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2025 Uwe Seimet
@@ -123,7 +123,7 @@ Copyright (C) 2021-2025 Uwe Seimet
 [info] +--------+------+-------------------------------------
 [info] |  5:0   | SCLP | SCSI Printer
 [info] +--------+------+-------------------------------------
-Note: No board hardware support, only client interface calls are supported
+This platform is not a Raspberry Pi, functionality is limited
 [info] Detached all devices
 ```
 In this example <em>s2pctl</em> tells <em>s2p</em> to detach all devices, just like it can do this on the command line. When launched without a client argument list, the interactive <em>s2pctl</em> mode is entered and a sequence of commands can be executed.

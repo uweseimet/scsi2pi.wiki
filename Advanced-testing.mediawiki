@@ -7,7 +7,7 @@ SCSI2Pi has an extensive set of unit tests. However, these tests do not fully ve
 A very useful hardware setup for testing SCSI2Pi is two interconnected PiSCSI boards. On one board, you emulate a SCSI device using <em>s2p</em>, on the other, you run an initiator tool like <em>s2pdump</em> or <em>s2pexec</em>. This allows you to test SCSI2Pi against itself. With this setup, any expected behavior is guaranteed to be an issue with SCSI2Pi, as no other SCSI devices are involved.<br />
 However, there is a drawback with this approach: It requires two Pis and two PiSCSI boards. Wouldn't it be great to run these interoperability tests without any special hardware, even on a PC or Mac?
 
-= The SCSI2Pi "in-process" bus =
+= The SCSI2Pi virtual ("in-process") bus =
 
 You can actually do that! SCSI2Pi features a special virtual bus ("in-process bus") that records and manages all bus signals directly in memory. An initiator and a target running within in the same process communicate via this virtual bus is if they were running on separate physical computers/devices. The virtual bus completely replaces the physical hardware, making it an invaluable asset for development and testing .<br />
 The SCSI2Pi initiator tools (<em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto</em>) are all prepared to use the virtual bus instead of physical hardware.

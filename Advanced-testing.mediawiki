@@ -9,7 +9,7 @@ However, there is a drawback with this approach: It requires two Pis and two PiS
 
 = The virtual ("in-process") bus =
 
-You can actually do that! SCSI2Pi features a special virtual bus ("in-process bus") that records and manages all bus signals directly in memory. An initiator and a target running within in the same process communicate via this virtual bus is if they were running on separate physical computers/devices. The virtual bus completely replaces the physical hardware, making it an invaluable asset for development and testing .<br />
+You can actually do that! SCSI2Pi features a special virtual bus ("in-process bus") that records and manages all bus signals directly in memory. An initiator and a target running within in the same process communicate via this bus as if they were running on separate physical computers/devices. The virtual bus completely replaces the physical hardware, making it an invaluable asset for development and testing.<br />
 The SCSI2Pi initiator tools (<em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto</em>) are all prepared to use the virtual bus instead of physical hardware.
 
 = Running tests via a virtual bus=

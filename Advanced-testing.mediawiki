@@ -12,9 +12,9 @@ However, there is a drawback with this approach: It requires two Pis and two PiS
 You can actually do that! SCSI2Pi features a special virtual bus ("in-process bus") that records and manages all bus signals directly in memory. An initiator and a target running within in the same process communicate via this virtual bus is if they were running on separate physical computers/devices. The virtual bus completely replaces the physical hardware, making it an invaluable asset for development and testing .<br />
 The SCSI2Pi initiator tools (<em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto</em>) are all prepared to use the virtual bus instead of physical hardware.
 
-= Running in-process tests =
+= Running tests via a virtual bus=
 
-With <em>s2ptool</em> you can run such tests with the virtual bus. The tool spawns an <em>s2p</em> instance and an initiator tool instance, e.g. <em>s2pexec</em>, within the same process, connecting them via a virtual bus. They execute against each other exactly as if they were connected by physical SCSI hardware. Because it does not rely on GPIO hardware, this setup works on any platform where SCSI2Pi can be compiled, including Linux PCs, BSD systems, and even macOS.<br />
+With <em>s2ptool</em> you can run tests that make use of the virtual bus. The tool spawns an <em>s2p</em> instance and an initiator tool instance, e.g. <em>s2pexec</em>, within the same process, connecting them via a virtual bus. They execute against each other exactly as if they were connected by physical SCSI hardware. Because it does not rely on GPIO hardware, this setup works on any platform where SCSI2Pi can be compiled, including Linux PCs, BSD systems, and even macOS.<br />
 When launching <em>s2ptool</em>, you can pass separate command-line options to <em>s2p</em> and the initiator tool. When running <em>s2pctl</em> against <em>s2p</em> via a virtual bus, a standard network connection is established between <em>s2p</em> and <em>s2pctl</em>. You enable bus signal logging using the <em>--log-signals/-l</em> option at trace log level. Note that signal logging is very verbose.
 
 = Virtual bus initiator/target example =

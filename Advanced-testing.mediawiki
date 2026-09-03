@@ -1,6 +1,6 @@
 = Limitations of unit tests =
 
-SCSI2Pi has an extensive set of unit tests. However, these tests do not fully verify whether the SCSI2Pi emulation and its accompanying tools correctly handle the SCSI protocol. Furthermore, they do not test the SCSI2Pi emulation and initiator mode against each other. Running such a test requires two SCSI devices: an initiator (typically a computer), and a target (such as a hard drive). The initiator and the target are connected via physical SCSI bus hardware (the PiSCSI board) and use bus signals to exchange data and status information.
+SCSI2Pi has an extensive set of unit tests. However, these tests do not fully verify whether the SCSI2Pi emulation and its accompanying tools correctly handle the SCSI bus protocol. Furthermore, they do not test the SCSI2Pi emulation and initiator mode against each other. Running such a test requires two SCSI devices: an initiator (typically a computer), and a target (such as a hard drive). The initiator and the target are connected via physical SCSI bus hardware (the PiSCSI board) and use bus signals to exchange data and status information.
 
 = Testing SCSI2Pi against itself =
 

@@ -104,9 +104,9 @@ While <em>s2ptool</em> is active, you can open another terminal and use <em>s2pc
 ```
 This command detaches device ID 0.
 
-= In-process test network client (s2pctl) example =
+= Virtual bus <em>s2pctl</em> example =
 
-You can also run <em>s2pctl</em> against an <em>s2p</em> in-process instance.
+You can also run <em>s2pctl</em> against <em>s2p</em>.
 ```
 >s2ptool -c s2pctl -s "-i 5 printer" -a "--detach-all"
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)

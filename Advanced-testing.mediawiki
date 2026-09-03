@@ -128,7 +128,7 @@ This platform is not a Raspberry Pi, functionality is limited
 ```
 In this example, <em>s2pctl</em> instructs <em>s2p</em> to detach all devices, mirroring the standard command-line functionality. When executed without client arguments, <em>s2pctl</em> enters interactive mode, allowing you to run a sequence of commands.
 
-= Test scripts =
+= Recording command sequence scripts =
 
 The interactive modes of <em>s2pexec</em> and <em>s2ptool</em> support automated test scripts. This makes it easy to compare console output against reference data.
 ```

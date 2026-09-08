@@ -22,7 +22,7 @@ When launching <em>s2ptool</em>, you can pass separate command-line options to <
 You can run <em>s2pdump</em> against <em>s2p</em> like this:<br />
 
 ```
->s2ptool -c s2pdump -s "-i 0 services" -a "-I -i 0"
+>s2ptool -s "-i 0 services" -c "s2pdump -I -i 0"
 ```
 Use <em>-s</em> and <em>-a</em> to specify startup options for <em>s2p</em> and the initiator tool: These options match what you would pass on the command-line. The <em>-c</em> flag selects the initiator client, supporting <em>s2pdump</em>, <em>s2pexec</em> or <em>s2pproto</em>.<br />
 The output from the command above looks like this:

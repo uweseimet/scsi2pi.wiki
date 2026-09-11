@@ -130,7 +130,7 @@ In this example, <em>s2pctl</em> instructs <em>s2p</em> to detach all devices, m
 
 = SCSI command sequence scripts =
 
-The interactive modes of <em>s2pexec</em> and <em>s2ptool</em> support automated test scripts. This makes it easy to compare console output against reference data.
+The interactive modes of <em>s2pexec</em> and <em>s2ptool</em> support automated test scripts. This makes it easy to compare the console output with reference data.
 ```
 >cat script.txt
 # The target ID
@@ -163,4 +163,4 @@ Alternatively, run an virtual bus test on any platform where SCSI2Pi builds, wit
 ```
 >s2ptool -s "-i 0 test.hds" < script.txt
 ```
-You can instruct <em>s2p</em> via the <em>--script/-s</em> option to record all received SCSI commands and payload data into a script file that can later be replayed using <em>s2pexec</em> or <em>s2ptool</em>.
+You can instruct <em>s2p</em> via the <em>--script/-s</em> option to record all received SCSI commands and payload data into a script file that can later be replayed using <em>s2pexec</em> or <em>s2ptool</em>. With this approach, one can identify discrepancies between the behavior of <em>s2p</em> and actual SCSI peripherals. This feature was heavily used during the implementation of the streamer device.

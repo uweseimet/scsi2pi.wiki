@@ -8,10 +8,15 @@ In order to build SCSI2Pi from the sources, a lean GNU make build process is use
 ```
 sudo apt install -y g++ make protobuf-compiler libspdlog-dev libgmock-dev
 git clone https://github.com/uweseimet/scsi2pi
+```
+Ensure that you install the latest g++ or clang++ avaiable.
+
+This will start an optimized build for all SCSI2Pi binaries:
+```
 cd scsi2pi
 make
 ```
-This will start an optimized build for all SCSI2Pi binaries. The resulting binaries are placed in <em>build/bin</em>.
+The resulting binaries are placed in <em>build/bin</em>.
 
 You can use the standard <em>make</em> options to speed up the compilation on multicore machines, e.g.:
 ```

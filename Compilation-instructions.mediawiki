@@ -7,12 +7,12 @@ For Raspberry Pi OS Bookworm/Trixie highly optimized 32-bit and 64-bit <a href="
 In order to build SCSI2Pi from the sources, a lean GNU make build process is used. Simply run <em>make</em> in the top-level folder. Before the very first build, you may have to install some additional software packages./em>.
 ```
 sudo apt install -y g++ make protobuf-compiler libspdlog-dev libgmock-dev
-git clone https://github.com/uweseimet/scsi2pi
 ```
 Install the latest compiler avaiable. The minimum requirement for SCSI2Pi currently is g++ 12.2.0 or clang++ 16.0.6.
 
 This will start an optimized build for all SCSI2Pi binaries:
 ```
+git clone https://github.com/uweseimet/scsi2pi
 cd scsi2pi
 make
 ```

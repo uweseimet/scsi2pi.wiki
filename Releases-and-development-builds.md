@@ -1,1 +1,1 @@
-The <a href="https://www.scsi2pi.net/en/installation.html">SCSI2Pi Website</a> provides highly optimized binary release builds and builds of the development branch as Debian packes. New development builds for 32-bit and 64-bit Pis are created each night.
+The <a href="https://www.scsi2pi.net/en/installation.html">SCSI2Pi Website</a> provides highly optimized binary release builds and builds of the development branch as Debian packes. Up-to-date development builds for 32-bit and 64-bit Pis and all supported versions of Raspberry Pi OS are created each night.

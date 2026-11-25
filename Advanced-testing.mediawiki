@@ -1,20 +1,20 @@
 = Limitations of unit tests =
 
-SCSI2Pi has an extensive set of unit tests. However, these tests do not fully verify whether the SCSI2Pi emulation and its accompanying tools correctly handle the SCSI bus protocol. Furthermore, they do not test the SCSI2Pi emulation and initiator mode tools against each other. Running such tests in theory require two SCSI devices: an initiator (typically a computer), and a target (such as a hard drive). The initiator and the target are connected via physical SCSI bus hardware (the PiSCSI boards) and exchange data and status information with bus signals.
+SCSI2Pi has an extensive set of unit tests. However, these tests do not fully verify whether the SCSI2Pi emulation and its accompanying tools correctly handle the SCSI bus protocol. Furthermore, they do not test the SCSI2Pi emulation and initiator mode tools against each other. Running such tests in theory requires two SCSI devices: an initiator (typically a computer), and a target (such as a hard drive). The initiator and the target are connected via a physical SCSI bus and exchange data and status information via bus signals.
 
 = Testing SCSI2Pi against itself =
 
-A very useful hardware setup for testing SCSI2Pi is two interconnected PiSCSI boards. On one board, you emulate a SCSI device using <em>s2p</em>, on the other, you run an initiator tool like <em>s2pdump</em> or <em>s2pexec</em>. This allows you to test SCSI2Pi against itself. With this setup, any unexpected behavior is guaranteed to be an issue with SCSI2Pi, as no other SCSI devices are involved.<br />
+A very useful hardware setup for testing SCSI2Pi is two interconnected PiSCSI boards. On one board, you emulate a SCSI device using <em>s2p</em>. On the other, you run an initiator tool like <em>s2pdump</em> or <em>s2pexec</em>. This allows you to test SCSI2Pi against itself. With this setup, any unexpected behavior is guaranteed to be an issue with SCSI2Pi, as no other SCSI devices are involved.<br />
 However, there is a drawback with this approach: It requires two Pis and two PiSCSI boards. Wouldn't it be great to run these interoperability tests without any special hardware, even on a PC or Mac?
 
 = The virtual ("in-process") bus =
 
-You can actually do that! SCSI2Pi features a special virtual bus ("in-process bus") that records and manages all bus signals directly in memory. An initiator and a target running within in the same process communicate via this bus as if they were running on separate physical computers/devices. The virtual bus completely replaces the physical hardware, making it an invaluable asset for development and testing.<br />
+You can actually do that! SCSI2Pi features a virtual bus ("in-process bus") that records and manages all bus signals in memory. An initiator and a target running within in the same process communicate via this bus as if they were running on separate physical computers/devices. The virtual bus completely replaces the physical hardware, making it an invaluable asset for development and testing.<br />
 The SCSI2Pi initiator tools (<em>s2pdump</em>, <em>s2pexec</em> and <em>s2pproto</em>) are all prepared to use the virtual bus instead of physical hardware.
 
 = Running tests via a virtual bus=
 
-With <em>s2ptool</em> you can run tests that make use of the virtual bus. The tool spawns an <em>s2p</em> instance and an initiator tool instance, e.g. <em>s2pexec</em>, within the same process, connecting them via a virtual bus. They execute against each other exactly as if they were connected by physical SCSI hardware. Because it does not rely on GPIO hardware, this setup works on any platform where SCSI2Pi can be compiled, including Linux PCs, BSD systems, and even macOS.<br />
+With <em>s2ptool</em> you can run tests that make use of the virtual bus. The tool spawns an <em>s2p</em> instance and an initiator tool instance, e.g. <em>s2pexec</em>, within the same process, connecting them via a virtual bus. They execute against each other as if they were connected by physical SCSI hardware. Because it does not rely on GPIO hardware, this setup works on any platform you can compile SCSI2Pi on, including Linux PCs, BSD systems, and even macOS or Windows.<br />
 When launching <em>s2ptool</em>, you can pass separate command-line options to <em>s2p</em> and the initiator tool. When running <em>s2pctl</em> against <em>s2p</em> via a virtual bus, a standard network connection is established between <em>s2p</em> and <em>s2pctl</em>. You enable bus signal logging using the <em>--log-signals/-l</em> option at trace log level. Note that signal logging is very verbose.
 
 = Virtual bus initiator/target example =
@@ -28,7 +28,7 @@ Use <em>-s</em> and <em>-a</em> to specify startup options for <em>s2p</em> and 
 The output from the command above looks like this:
 ```
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 6.5-devel
+Version 6.5.2
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
 Copyright (C) 2021-2026 Uwe Seimet
@@ -66,10 +66,10 @@ You can also run <em>s2pexec</em> against <em>s2p</em> interactively:
 ```
 >s2ptool -s "-i 0 test.hds"
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 6.4
+Version 6.5.2
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
-Copyright (C) 2021-2025 Uwe Seimet
+Copyright (C) 2021-2026 Uwe Seimet
 [info] Set log level to 'info'
 [info] Validating: operation=ATTACH, device=0:0, device parameters='file=test.hds'
 [info] Executing: operation=ATTACH, device=0:0, device parameters='file=test.hds'
@@ -80,7 +80,7 @@ Copyright (C) 2021-2025 Uwe Seimet
 [info] |  0:0   | SCHD | /home/us/images/test.hds
 [info] +--------+------+-------------------------------------
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 6.4
+Version 6.5.2
 Copyright (C) 2023-2026 Uwe Seimet
 Entering interactive mode, Ctrl-D, "exit" or "quit" to quit
 s2pexec>
@@ -98,7 +98,7 @@ s2pexec>-c 08:00:00:03:01:00
 ...
 ```
 Target device settings (such as ID and log level) are conveniently preserved across command invocations.<br />
-While <em>s2ptool</em> is active, you can open another terminal and use <em>s2pctl</em> to send commands to the running in-process <em>s2p</em> instance:
+While <em>s2ptool</em> is active, you can open another terminal and use <em>s2pctl</em> to send commands to the running <em>s2p</em> instance:
 ```
 >s2pctl -c d -i 0
 ```
@@ -110,10 +110,10 @@ You can also run <em>s2pctl</em> against <em>s2p</em>.
 ```
 >s2ptool -c s2pctl -s "-i 5 printer" -a "--detach-all"
 SCSI Device Emulator and SCSI Tools SCSI2Pi (SCSI/SASI Command Execution Tool)
-Version 6.4
+Version 6.5.2
 Copyright (C) 2016-2020 GIMONS
 Copyright (C) 2020-2023 Contributors to the PiSCSI project
-Copyright (C) 2021-2025 Uwe Seimet
+Copyright (C) 2021-2026 Uwe Seimet
 [info] Set log level to 'info'
 [info] Validating: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
 [info] Executing: operation=ATTACH, device=5:0, type=UNDEFINED, device parameters='file=printer', vendor='', product='', revision='', block size=0
@@ -163,4 +163,4 @@ Alternatively, run an virtual bus test on any platform where SCSI2Pi builds, wit
 ```
 >s2ptool -s "-i 0 test.hds" < script.txt
 ```
-You can instruct <em>s2p</em> via the <em>--script/-s</em> option to record all received SCSI commands and payload data into a script file that can later be replayed using <em>s2pexec</em> or <em>s2ptool</em>. With this approach, one can identify discrepancies between the behavior of <em>s2p</em> and actual SCSI peripherals. This feature was heavily used during the implementation of the streamer device.
+You can instruct <em>s2p</em> via the <em>--script/-s</em> option to record all received SCSI commands and payload data into a script file that can later be replayed using <em>s2pexec</em> or <em>s2ptool</em>. With this approach, you can identify discrepancies between the behavior of <em>s2p</em> and actual SCSI peripherals. This feature was heavily used during the implementation of the streamer device.

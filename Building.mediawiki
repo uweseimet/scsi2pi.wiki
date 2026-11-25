@@ -4,7 +4,7 @@ Using the binary <a href="https://www.scsi2pi.net/en/downloads.html">Debian pack
 ```
 >make
 ```
-To install the binaries and manpages in the default location <em>/opt/scsi2pi</em> run
+To install the binaries and manpages in the default location <em>/opt/scsi2pi</em>, run
 ```
 >sudo make install
 ```
